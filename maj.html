@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mets Bocal à jour · Bocal</title>
+<!--
+  Page de remplacement des liens protégés (chiffrement de bout en bout).
+  Une ancienne version de Bocal voit, à la place de chaque lien d'un bocal
+  protégé, l'adresse https://bocal-app.be/maj#<id du lien> : cette page
+  explique qu'il faut mettre l'app à jour. Le fragment (#…) n'est jamais
+  envoyé au site ; la page ne le lit pas. Trois langues, choisies selon le
+  navigateur.
+-->
+<style>
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url("fonts/DMSans-Regular.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "DM Sans"; font-weight: 800; src: url("fonts/DMSans-ExtraBold.woff") format("woff"); font-display: swap; }
+  :root { --paper: #FBF3E4; --ink: #2B1D12; --muted: #7A6450; --link: #9C3A22; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif;
+         padding: 28px 16px 60px; line-height: 1.5; font-size: 17px; }
+  main { max-width: 560px; margin: 0 auto; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -1px; text-decoration: none; color: var(--ink); }
+  .lock { font-size: 48px; margin: 32px 0 8px; }
+  h1 { font-size: 30px; line-height: 1.1; letter-spacing: -1px; margin: 0 0 12px; }
+  .stores { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+  .stores a { display: inline-block; padding: 12px 18px; border: 2px solid var(--ink); border-radius: 14px;
+              color: var(--ink); font-weight: 800; text-decoration: none; background: #fff; }
+  .langs { margin-top: 40px; font-size: 15px; color: var(--muted); }
+  .langs a { color: var(--link); margin-right: 12px; }
+  [data-lang] { display: none; }
+  [data-lang].on { display: block; }
+</style>
+</head>
+<body>
+<main>
+<a class="logo" href="./">bocal</a>
+<div class="lock">🔒</div>
+
+<section data-lang="fr" class="on">
+  <h1>Mets Bocal à jour</h1>
+  <p>Ce lien est dans un bocal protégé : son contenu est chiffré sur les téléphones, et seuls ses membres peuvent le lire.</p>
+  <p>Ta version de Bocal est trop ancienne pour l'ouvrir. Mets l'app à jour : tes liens réapparaissent tels quels, rien n'est perdu.</p>
+</section>
+<section data-lang="en">
+  <h1>Update Bocal</h1>
+  <p>This link is in a protected jar: its content is encrypted on the phones, and only its members can read it.</p>
+  <p>Your version of Bocal is too old to open it. Update the app: your links come back as they were, nothing is lost.</p>
+</section>
+<section data-lang="nl">
+  <h1>Werk Bocal bij</h1>
+  <p>Deze link staat in een beschermde bokaal: de inhoud is versleuteld op de telefoons, en alleen de leden kunnen hem lezen.</p>
+  <p>Je versie van Bocal is te oud om hem te openen. Werk de app bij: je links komen terug zoals ze waren, er gaat niets verloren.</p>
+</section>
+
+<div class="stores">
+  <a href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">Google Play</a>
+  <a href="https://apps.apple.com/app/id6829795671">App Store</a>
+</div>
+
+<p class="langs"><a href="#" data-pick="fr">Français</a><a href="#" data-pick="en">English</a><a href="#" data-pick="nl">Nederlands</a></p>
+</main>
+<script>
+  function show(l) {
+    document.querySelectorAll('[data-lang]').forEach(function (s) { s.classList.toggle('on', s.dataset.lang === l); });
+    document.documentElement.lang = l;
+  }
+  var nav = (navigator.language || 'fr').slice(0, 2);
+  show(['fr', 'en', 'nl'].indexOf(nav) >= 0 ? nav : 'en');
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.pick); });
+  });
+</script>
+</body>
+</html>
