@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitation Bocal</title>
+<!--
+  Page des invitations : https://bocal-app.be/invite#K7QM2-PXAB4&n=Max&b=Restos
+  - Tout ce qui compte est après # : le code du bocal (10 caractères en clair,
+    20 pour un bocal protégé, il porte alors la clé), le prénom de la personne
+    qui invite (n) et le nom du bocal (b). Le navigateur n'envoie jamais cette
+    partie au site, ni aux aperçus des messageries. La page l'affiche et ne la
+    transmet à personne. Pas de cookie, pas de traceur.
+  - Si l'app est installée, le lien l'ouvre directement (liens universels iOS,
+    App Links Android : .well-known/). Sinon cette page s'ouvre : bouton
+    « Ouvrir dans Bocal », code à copier, et de quoi installer l'app.
+  - Accepte aussi les anciens liens, renvoyés par l'ancienne page
+    (guivdh.github.io/bocal-invite/?c=… ou #c=…).
+  - Trois langues, choisies selon le navigateur.
+-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rejoins mon bocal">
+<meta property="og:description" content="Bocal, le bocal des liens : on range ensemble les liens qu'on s'envoie.">
+<meta property="og:image" content="https://bocal-app.be/img/invite/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url("fonts/DMSans-Regular.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "DM Sans"; font-weight: 700; src: url("fonts/DMSans-Bold.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "DM Sans"; font-weight: 800; src: url("fonts/DMSans-ExtraBold.woff") format("woff"); font-display: swap; }
+  :root {
+    --paper: #FBF3E4;
+    --surface: #FFFFFF;
+    --ink: #2B1D12;
+    --muted: #7A6450;
+    --sticker: #F2C14E;
+    --accent: #E4572E;
+    --link: #9C3A22;
+    --glass: #E9F1F0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif; line-height: 1.45;
+  }
+  main { max-width: 460px; margin: 0 auto; padding: 24px 16px 40px; }
+  .logo { display: inline-block; font-weight: 800; font-size: 22px; letter-spacing: -1px; color: var(--ink); text-decoration: none; margin-bottom: 22px; }
+
+  /* Invitation */
+  .jar { width: 64px; height: 84px; margin: 0 0 16px; position: relative; }
+  .jar .lid { position: absolute; top: 0; left: 8px; right: 8px; height: 14px; background: var(--accent); border: 2.5px solid var(--ink); border-radius: 5px; }
+  .jar .glass { position: absolute; top: 11px; left: 0; right: 0; bottom: 0; background: var(--glass); border: 2.5px solid var(--ink); border-radius: 18px 18px 20px 20px; }
+  .jar .token { position: absolute; width: 16px; height: 16px; border-radius: 5px; border: 1.2px solid rgba(43, 29, 18, .55); }
+  h1 { font-size: 31px; line-height: 1.1; letter-spacing: -.8px; margin: 0 0 10px; font-weight: 800; overflow-wrap: anywhere; }
+  h1 .jarname { color: var(--accent); }
+  .lead { font-size: 17px; color: var(--muted); margin: 0 0 22px; }
+  .btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    font: inherit; font-weight: 800; font-size: 18px; cursor: pointer;
+    padding: 17px; border-radius: 16px; border: 2px solid var(--ink);
+    background: var(--ink); color: var(--paper);
+    box-shadow: 4px 4px 0 var(--sticker);
+  }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--sticker); }
+  .codebox {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface); border: 2px solid var(--ink); border-radius: 16px;
+    padding: 12px 12px 12px 16px; margin-top: 14px;
+  }
+  .codebox .label { font-size: 12px; color: var(--muted); font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+  .code { font-size: 22px; font-weight: 800; letter-spacing: 3px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .code.long { font-size: 16px; letter-spacing: 1.5px; }
+  .copy {
+    flex: none; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer;
+    padding: 10px 14px; border-radius: 12px; border: 2px solid var(--ink);
+    background: var(--paper); color: var(--ink);
+  }
+  .help { font-size: 15px; color: var(--muted); margin: 14px 0 0; }
+  .help strong { color: var(--ink); }
+  .notice { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 14px 16px; color: var(--ink); }
+  .hidden { display: none !important; }
+
+  /* Pas encore Bocal ? */
+  .discover { margin-top: 40px; padding-top: 28px; border-top: 2px dashed rgba(43, 29, 18, .2); }
+  h2 { font-size: 25px; line-height: 1.15; letter-spacing: -.5px; margin: 0 0 14px; font-weight: 800; }
+  .painting { display: block; width: 100%; height: auto; border-radius: 18px; border: 2px solid var(--ink); background: var(--glass); aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
+  @media (min-width: 700px) { .painting { aspect-ratio: 1400 / 600; } }
+  .points { list-style: none; padding: 0; margin: 20px 0; }
+  .points li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; margin: 0 0 14px; }
+  .points .icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--surface); border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .points strong { display: block; }
+  .points span.txt { color: var(--muted); }
+  .free { font-size: 15px; font-weight: 700; margin: 0 0 18px; }
+  .stores { display: flex; gap: 10px; flex-wrap: wrap; }
+  .store {
+    flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px 16px; border-radius: 14px; border: 2px solid var(--ink);
+    background: var(--surface); color: var(--ink); font-weight: 800; font-size: 16px; text-decoration: none;
+  }
+  .store svg { width: 22px; height: 22px; flex: none; }
+  .store.main { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--sticker); }
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 22px 0 0; background: var(--surface); border: 2px solid var(--ink); border-radius: 16px; padding: 16px; }
+  .steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; margin: 0 0 10px; }
+  .steps li:last-child { margin-bottom: 0; }
+  .steps li::before { content: counter(step); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sticker); border: 2px solid var(--ink); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .more { display: inline-block; margin-top: 18px; color: var(--link); font-weight: 700; }
+
+  footer { font-size: 13px; color: var(--muted); margin-top: 36px; }
+  footer a { color: var(--muted); }
+  .langs { margin-top: 8px; }
+  .langs button { font: inherit; background: none; border: 0; padding: 0; margin-right: 12px; color: var(--link); cursor: pointer; text-decoration: underline; }
+  .langs button[aria-current="true"] { color: var(--ink); font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./">bocal</a>
+
+  <section id="invite">
+    <div class="jar" aria-hidden="true">
+      <div class="glass"></div>
+      <div class="lid"></div>
+      <div class="token" style="left:10px;bottom:8px;background:#E1306C"></div>
+      <div class="token" style="left:28px;bottom:10px;background:#FCE8B2"></div>
+      <div class="token" style="left:17px;bottom:26px;background:#D6EBD3"></div>
+    </div>
+    <h1 id="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <a class="btn" id="open" href="#" data-t="open"></a>
+    <div class="codebox">
+      <div>
+        <div class="label" data-t="codeLabel"></div>
+        <div class="code" id="code">—</div>
+      </div>
+      <button class="copy" id="copy" type="button" data-t="copy"></button>
+    </div>
+    <p class="help notice hidden" id="failed" data-t="failed"></p>
+    <p class="help notice hidden" id="inapp" data-t="inapp"></p>
+    <p class="help notice hidden" id="inapp-ios" data-t="inappIos"></p>
+    <p class="help" data-t="manual"></p>
+  </section>
+
+  <section id="missing" class="hidden">
+    <h1 data-t="missingTitle"></h1>
+    <p class="lead" data-t="missingText"></p>
+  </section>
+
+  <section class="discover" aria-labelledby="discover-title">
+    <h2 id="discover-title" data-t="discoverTitle"></h2>
+    <img class="painting" id="painting" src="img/invite/entete-fr.jpg" width="1400" height="600" alt="">
+    <ul class="points">
+      <li><span class="icon" aria-hidden="true">🔗</span><div><strong data-t="p1t"></strong><span class="txt" data-t="p1"></span></div></li>
+      <li><span class="icon" aria-hidden="true">👀</span><div><strong data-t="p2t"></strong><span class="txt" data-t="p2"></span></div></li>
+      <li><span class="icon" aria-hidden="true">🎲</span><div><strong data-t="p3t"></strong><span class="txt" data-t="p3"></span></div></li>
+    </ul>
+    <p class="free" data-t="free"></p>
+    <div class="stores">
+      <a class="store" id="appstore" href="https://apps.apple.com/app/id6829795671">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.1c.7-.9 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+        <span>App Store</span>
+      </a>
+      <a class="store" id="play" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4L4 2.6zm10.5 7.9L5.6 1.6l11 6.3-2.1 2.6zm0 3l2.1 2.6-11 6.3 8.9-8.9zm3.4-4.7 2.7 1.6c.8.5.8 1.2 0 1.7l-2.7 1.6-2.4-2.5 2.4-2.4z"/></svg>
+        <span>Google Play</span>
+      </a>
+    </div>
+    <ol class="steps">
+      <li data-t="s1"></li>
+      <li data-t="s2"></li>
+      <li data-t="s3"></li>
+    </ol>
+    <a class="more" id="more" href="./" data-t="more"></a>
+  </section>
+
+  <footer>
+    <a id="privacy" href="privacy.html" data-t="privacy"></a> · <a id="terms" href="terms.html" data-t="terms"></a> · <span data-t="nocookie"></span>
+    <div class="langs" id="langs">
+      <button type="button" data-lang="fr">Français</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="nl">Nederlands</button>
+    </div>
+  </footer>
+</main>
+<script>
+  (function () {
+    // Textes. {name} et {jar} sont remplis avec textContent, jamais en HTML.
+    // Les noms des boutons de l'app (« J'ai un code d'invitation ») suivent
+    // lib/l10n/app_*.arb (haveInviteCode).
+    var T = {
+      fr: {
+        titleFull: '{name} t’invite dans « {jar} »',
+        titleName: '{name} t’invite dans son bocal',
+        titleJar: 'On t’invite dans « {jar} »',
+        titleNone: 'On t’invite dans un bocal',
+        lead: 'Un bocal, c’est une liste de liens qu’on remplit à plusieurs : restos, recettes, vidéos…',
+        open: 'Ouvrir dans Bocal',
+        codeLabel: 'Code du bocal',
+        copy: 'Copier',
+        copied: 'Copié ✓',
+        failed: 'Bocal ne s’est pas ouvert ? <strong>Le code est copié.</strong> Pas encore l’app ? Installe-la juste en dessous. Sinon, ouvre Bocal, touche <strong>« J’ai un code d’invitation »</strong> et colle le code.',
+        inapp: 'Tu es dans le navigateur d’une autre app, qui ne sait pas ouvrir Bocal. Ouvre cette page dans <strong>Chrome</strong> (menu <strong>⋮</strong>, « Ouvrir dans le navigateur »), ou copie le code et entre-le dans Bocal : <strong>« J’ai un code d’invitation »</strong>.',
+        inappIos: 'Tu es dans le navigateur d’une autre app : il bloque souvent l’ouverture de Bocal. Ouvre cette page dans <strong>Safari</strong> (menu <strong>···</strong> ou icône boussole, « Ouvrir dans Safari »), ou copie le code et entre-le dans Bocal : <strong>« J’ai un code d’invitation »</strong>.',
+        manual: 'Le bouton ne marche pas ? Copie le code, ouvre Bocal, touche <strong>« J’ai un code d’invitation »</strong> et colle-le.',
+        missingTitle: 'Lien incomplet',
+        missingText: 'Ce lien d’invitation ne contient pas de code. Demande à la personne de te le renvoyer.',
+        discoverTitle: 'Pas encore Bocal ?',
+        alt: 'Quatre salons peints avec des bocaux sur une étagère : « Les liens de la bande, dans un bocal »',
+        p1t: 'Un lien, un geste.',
+        p1: ' Partage un lien depuis n’importe quelle app : il atterrit dans le bocal.',
+        p2t: 'En direct, à plusieurs.',
+        p2: ' Les autres le voient arriver, réagissent et commentent.',
+        p3t: 'Pas d’idée ce soir ?',
+        p3: ' Bocal tire un lien au sort pour toi.',
+        free: 'Gratuit. Sans compte, sans pub, sans traceur.',
+        s1: 'Installe Bocal et choisis ton prénom.',
+        s2: 'Reviens ici et touche « Ouvrir dans Bocal » (ou retouche le lien dans ta conversation).',
+        s3: 'Tu arrives dans le bocal, avec tous ses liens.',
+        more: 'Découvrir Bocal sur bocal-app.be',
+        privacy: 'Confidentialité',
+        terms: 'Conditions',
+        nocookie: 'Aucun cookie, aucun traceur.',
+        doc: 'Invitation Bocal'
+      },
+      en: {
+        titleFull: '{name} invites you to “{jar}”',
+        titleName: '{name} invites you to their jar',
+        titleJar: 'You’re invited to “{jar}”',
+        titleNone: 'You’re invited to a jar',
+        lead: 'A jar is a list of links you fill up together: restaurants, recipes, videos…',
+        open: 'Open in Bocal',
+        codeLabel: 'Jar code',
+        copy: 'Copy',
+        copied: 'Copied ✓',
+        failed: 'Bocal didn’t open? <strong>The code is copied.</strong> Don’t have the app yet? Install it just below. Otherwise, open Bocal, tap <strong>“I have an invite code”</strong> and paste the code.',
+        inapp: 'You’re in another app’s browser, which can’t open Bocal. Open this page in <strong>Chrome</strong> (menu <strong>⋮</strong>, “Open in browser”), or copy the code and enter it in Bocal: <strong>“I have an invite code”</strong>.',
+        inappIos: 'You’re in another app’s browser: it often blocks Bocal from opening. Open this page in <strong>Safari</strong> (menu <strong>···</strong> or compass icon, “Open in Safari”), or copy the code and enter it in Bocal: <strong>“I have an invite code”</strong>.',
+        manual: 'Button not working? Copy the code, open Bocal, tap <strong>“I have an invite code”</strong> and paste it.',
+        missingTitle: 'Incomplete link',
+        missingText: 'This invite link has no code. Ask the person to send it again.',
+        discoverTitle: 'New to Bocal?',
+        alt: 'Four painted living rooms with jars on a shelf: “Your crew’s links, in one jar”',
+        p1t: 'One link, one tap.',
+        p1: ' Share a link from any app: it lands in the jar.',
+        p2t: 'Live, together.',
+        p2: ' Everyone sees it arrive, reacts and comments.',
+        p3t: 'No idea tonight?',
+        p3: ' Bocal picks a link at random for you.',
+        free: 'Free. No account, no ads, no trackers.',
+        s1: 'Install Bocal and pick your first name.',
+        s2: 'Come back here and tap “Open in Bocal” (or tap the link in your chat again).',
+        s3: 'You land in the jar, with all its links.',
+        more: 'Discover Bocal on bocal-app.be',
+        privacy: 'Privacy',
+        terms: 'Terms',
+        nocookie: 'No cookies, no trackers.',
+        doc: 'Bocal invite'
+      },
+      nl: {
+        titleFull: '{name} nodigt je uit in ‘{jar}’',
+        titleName: '{name} nodigt je uit in een bokaal',
+        titleJar: 'Je bent uitgenodigd in ‘{jar}’',
+        titleNone: 'Je bent uitgenodigd in een bokaal',
+        lead: 'Een bokaal is een lijst met links die je samen vult: restaurants, recepten, video’s…',
+        open: 'Openen in Bocal',
+        codeLabel: 'Code van de bokaal',
+        copy: 'Kopiëren',
+        copied: 'Gekopieerd ✓',
+        failed: 'Ging Bocal niet open? <strong>De code is gekopieerd.</strong> Heb je de app nog niet? Installeer ze hieronder. Anders: open Bocal, tik op <strong>‘Ik heb een uitnodigingscode’</strong> en plak de code.',
+        inapp: 'Je zit in de browser van een andere app, die Bocal niet kan openen. Open deze pagina in <strong>Chrome</strong> (menu <strong>⋮</strong>, ‘Openen in browser’), of kopieer de code en voer ze in Bocal in: <strong>‘Ik heb een uitnodigingscode’</strong>.',
+        inappIos: 'Je zit in de browser van een andere app: die blokkeert vaak het openen van Bocal. Open deze pagina in <strong>Safari</strong> (menu <strong>···</strong> of kompasicoon, ‘Openen in Safari’), of kopieer de code en voer ze in Bocal in: <strong>‘Ik heb een uitnodigingscode’</strong>.',
+        manual: 'Werkt de knop niet? Kopieer de code, open Bocal, tik op <strong>‘Ik heb een uitnodigingscode’</strong> en plak ze.',
+        missingTitle: 'Onvolledige link',
+        missingText: 'Deze uitnodigingslink bevat geen code. Vraag de persoon om hem opnieuw te sturen.',
+        discoverTitle: 'Nog geen Bocal?',
+        alt: 'Vier geschilderde woonkamers met bokalen op een plank: ‘De links van je vrienden, in één bokaal’',
+        p1t: 'Eén link, één tik.',
+        p1: ' Deel een link vanuit eender welke app: hij belandt in de bokaal.',
+        p2t: 'Live, samen.',
+        p2: ' De anderen zien hem binnenkomen, reageren en geven commentaar.',
+        p3t: 'Geen idee vanavond?',
+        p3: ' Bocal kiest willekeurig een link voor je.',
+        free: 'Gratis. Geen account, geen reclame, geen trackers.',
+        s1: 'Installeer Bocal en kies je voornaam.',
+        s2: 'Kom hier terug en tik op ‘Openen in Bocal’ (of tik opnieuw op de link in je gesprek).',
+        s3: 'Je komt in de bokaal terecht, met al zijn links.',
+        more: 'Ontdek Bocal op bocal-app.be',
+        privacy: 'Privacy',
+        terms: 'Voorwaarden',
+        nocookie: 'Geen cookies, geen trackers.',
+        doc: 'Uitnodiging Bocal'
+      }
+    };
+
+    // Lecture du lien. Nouveau : #K7QM2-PXAB4&n=Max&b=Restos (ou #c=…).
+    // Ancien, renvoyé par guivdh.github.io/bocal-invite : ?c=… ou #c=….
+    var params = new URLSearchParams(location.search);
+    var frag = {};
+    var bare = '';
+    location.hash.slice(1).split('&').forEach(function (part) {
+      if (!part) return;
+      var i = part.indexOf('=');
+      if (i < 0) { if (!bare) bare = part; return; }
+      try { frag[part.slice(0, i)] = decodeURIComponent(part.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {}
+    });
+    var raw = (frag.c || bare || params.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    function clean(s) { return (s || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 40); }
+    var who = clean(frag.n);
+    var jarName = clean(frag.b);
+    var valid = raw.length === 10 || raw.length === 20;
+    var pretty = valid ? raw.match(/.{1,5}/g).join('-') : '';
+
+    // Langue : celle du navigateur (fr, nl, sinon en), ou celle choisie en bas.
+    var lang = 'en';
+    var prefs = navigator.languages || [navigator.language || 'fr'];
+    for (var k = 0; k < prefs.length; k++) {
+      var p = (prefs[k] || '').slice(0, 2).toLowerCase();
+      if (T[p]) { lang = p; break; }
+    }
+
+    var copied = false;
+    function render() {
+      var t = T[lang];
+      document.documentElement.lang = lang;
+      document.title = t.doc;
+      document.querySelectorAll('[data-t]').forEach(function (el) {
+        el.innerHTML = t[el.getAttribute('data-t')];
+      });
+      if (copied) document.getElementById('copy').textContent = t.copied;
+      // Titre : le prénom et le nom du bocal viennent du lien, donc textContent.
+      var key = who && jarName ? 'titleFull' : who ? 'titleName' : jarName ? 'titleJar' : 'titleNone';
+      var title = document.getElementById('title');
+      title.textContent = '';
+      t[key].split(/(\{name\}|\{jar\})/).forEach(function (piece) {
+        if (piece === '{name}') {
+          title.appendChild(document.createTextNode(who));
+        } else if (piece === '{jar}') {
+          var span = document.createElement('span');
+          span.className = 'jarname';
+          span.textContent = jarName;
+          title.appendChild(span);
+        } else if (piece) {
+          title.appendChild(document.createTextNode(piece));
+        }
+      });
+      var img = document.getElementById('painting');
+      img.src = 'img/invite/entete-' + lang + '.jpg';
+      img.alt = t.alt;
+      var prefix = lang === 'fr' ? '' : lang + '/';
+      document.getElementById('privacy').href = prefix + 'privacy.html';
+      document.getElementById('terms').href = prefix + 'terms.html';
+      document.getElementById('more').href = './' + prefix;
+      document.querySelectorAll('#langs button').forEach(function (b) {
+        b.setAttribute('aria-current', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('#langs button').forEach(function (b) {
+      b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); render(); });
+    });
+
+    // Appareil : le bon store en premier, et l'aide du navigateur intégré.
+    var ua = navigator.userAgent;
+    var android = /android/i.test(ua);
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (ios) {
+      document.getElementById('appstore').classList.add('main');
+      document.getElementById('play').classList.add('hidden');
+    } else if (android) {
+      document.getElementById('play').classList.add('main');
+      document.getElementById('appstore').classList.add('hidden');
+    }
+
+    render();
+    // Un autre lien d'invitation ouvert dans le même onglet : on relit tout.
+    window.addEventListener('hashchange', function () { location.reload(); });
+
+    if (!valid) {
+      document.getElementById('invite').classList.add('hidden');
+      document.getElementById('missing').classList.remove('hidden');
+      return;
+    }
+    document.getElementById('code').textContent = pretty;
+    if (raw.length === 20) document.getElementById('code').classList.add('long');
+
+    // Navigateur intégré à une autre app (scanner, messagerie…) : sur Android
+    // il ne sait pas ouvrir intent://, sur iPhone il bloque souvent bocal://.
+    // Safari, Chrome et Firefox pour iPhone ont « Safari/ » dans leur agent ;
+    // les vues intégrées non, ou portent le nom de leur app.
+    var inApp = android && /; wv\)/.test(ua);
+    if (inApp) document.getElementById('inapp').classList.remove('hidden');
+    var inAppIos = ios && (!/Safari\//.test(ua) ||
+      /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|GSA\/|Line\/|Twitter|MicroMessenger/.test(ua));
+    if (inAppIos) document.getElementById('inapp-ios').classList.remove('hidden');
+
+    // Ouvrir l'app : bocal://join/CODE (le prénom et le bocal ne servent qu'à
+    // cette page). Sur Android, intent:// revient sur cette page (app=0) si
+    // l'app n'est pas installée.
+    var fallback = location.origin + location.pathname + '#' + pretty +
+      (who ? '&n=' + encodeURIComponent(who) : '') +
+      (jarName ? '&b=' + encodeURIComponent(jarName) : '') + '&app=0';
+    var link = android
+      ? 'intent://join/' + raw + '#Intent;scheme=bocal;package=be.gvdh.bocal;S.browser_fallback_url=' +
+        encodeURIComponent(fallback) + ';end'
+      : 'bocal://join/' + raw;
+    document.getElementById('open').href = link;
+
+    // Copie le code. navigator.clipboard manque dans certaines vues intégrées :
+    // on passe alors par un champ caché.
+    function copyCode() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(pretty);
+        }
+      } catch (e) {}
+      return new Promise(function (resolve, reject) {
+        var field = document.createElement('textarea');
+        field.value = pretty;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        field.setSelectionRange(0, pretty.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(field);
+        ok ? resolve() : reject();
+      });
+    }
+    function markCopied() {
+      copied = true;
+      document.getElementById('copy').textContent = T[lang].copied;
+    }
+
+    document.getElementById('copy').addEventListener('click', function () {
+      copyCode().then(markCopied, function () {});
+    });
+
+    // En touchant « Ouvrir dans Bocal », on copie aussi le code. Si la page
+    // est toujours visible après 2 s, l'app ne s'est pas ouverte : on le dit.
+    document.getElementById('open').addEventListener('click', function () {
+      copyCode().then(markCopied, function () {});
+      setTimeout(function () {
+        if (document.visibilityState === 'visible' && document.hasFocus()) {
+          var failed = document.getElementById('failed');
+          failed.classList.remove('hidden');
+          failed.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 2000);
+    });
+
+    if (android && !inApp && (frag.app || params.get('app')) !== '0') {
+      location.href = link;
+    }
+  })();
+</script>
+</body>
+</html>

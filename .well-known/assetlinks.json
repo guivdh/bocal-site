@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "be.gvdh.bocal",
+      "sha256_cert_fingerprints": [
+        "0F:A6:24:85:C4:EE:4A:0A:D5:EA:C9:2C:FB:9E:AF:AA:BE:3D:DC:60:67:AB:F9:1A:EB:04:F8:00:B5:07:3A:8A",
+        "40:C2:95:23:AD:46:32:38:53:95:D8:33:4A:6C:6B:6E:50:30:1C:F3:94:01:1E:51:00:C8:7D:A8:A7:DF:84:8D"
+      ]
+    }
+  }
+]
