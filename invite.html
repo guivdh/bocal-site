@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex">
 <title>Invitation Bocal</title>
 <!--
-  Page des invitations : https://bocal-app.be/invite#K7QM2-PXAB4&n=Max&b=Restos
+  Page des invitations : https://bocal-app.be/invite#K7QM2-PXAB4&n=Max&b=Restos&p=ABCD2345
   - Tout ce qui compte est après # : le code du bocal (10 caractères en clair,
     20 pour un bocal protégé, il porte alors la clé), le prénom de la personne
-    qui invite (n) et le nom du bocal (b). Le navigateur n'envoie jamais cette
+    qui invite (n), le nom du bocal (b) et son code ami (p, parrainage : passé
+    à Google Play et à l'app). Le navigateur n'envoie jamais cette
     partie au site, ni aux aperçus des messageries. La page l'affiche et ne la
     transmet à personne. Pas de cookie, pas de traceur.
   - Si l'app est installée, le lien l'ouvre directement (liens universels iOS,
@@ -311,6 +312,9 @@
     function clean(s) { return (s || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 40); }
     var who = clean(frag.n);
     var jarName = clean(frag.b);
+    // Code ami (parrainage) de la personne qui invite : p=ABCD2345.
+    var friend = (frag.p || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!/^[A-HJ-NP-Z2-9]{8}$/.test(friend)) friend = '';
     var valid = raw.length === 10 || raw.length === 20;
     var pretty = valid ? raw.match(/.{1,5}/g).join('-') : '';
 
@@ -401,12 +405,20 @@
     // l'app n'est pas installée.
     var fallback = location.origin + location.pathname + '#' + pretty +
       (who ? '&n=' + encodeURIComponent(who) : '') +
-      (jarName ? '&b=' + encodeURIComponent(jarName) : '') + '&app=0';
+      (jarName ? '&b=' + encodeURIComponent(jarName) : '') +
+      (friend ? '&p=' + friend : '') + '&app=0';
+    var query = friend ? '?p=' + friend : '';
     var link = android
-      ? 'intent://join/' + raw + '#Intent;scheme=bocal;package=be.gvdh.bocal;S.browser_fallback_url=' +
+      ? 'intent://join/' + raw + query + '#Intent;scheme=bocal;package=be.gvdh.bocal;S.browser_fallback_url=' +
         encodeURIComponent(fallback) + ';end'
-      : 'bocal://join/' + raw;
+      : 'bocal://join/' + raw + query;
     document.getElementById('open').href = link;
+    // Parrainage : Google Play garde le code ami jusqu'au premier lancement.
+    if (friend) {
+      document.getElementById('play').href =
+        'https://play.google.com/store/apps/details?id=be.gvdh.bocal&referrer=' +
+        encodeURIComponent('ami=' + friend);
+    }
 
     // Copie le code. navigator.clipboard manque dans certaines vues intégrées :
     // on passe alors par un champ caché.

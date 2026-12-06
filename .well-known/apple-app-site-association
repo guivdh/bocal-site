@@ -4,7 +4,8 @@
       {
         "appIDs": ["H2PKK4KJWA.be.gvdh.bocal"],
         "components": [
-          { "/": "/invite", "comment": "Lien d'invitation : https://bocal-app.be/invite#CODE" }
+          { "/": "/invite", "comment": "Lien d'invitation : https://bocal-app.be/invite#CODE" },
+          { "/": "/ami", "comment": "Lien ami (parrainage) : https://bocal-app.be/ami#CODE" }
         ]
       }
     ]
