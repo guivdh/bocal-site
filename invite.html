@@ -10,7 +10,8 @@
   - Tout ce qui compte est après # : le code du bocal (10 caractères en clair,
     20 pour un bocal protégé, il porte alors la clé), le prénom de la personne
     qui invite (n), le nom du bocal (b) et son code ami (p, parrainage : passé
-    à Google Play et à l'app). Le navigateur n'envoie jamais cette
+    à Google Play et à l'app), et k=noel pour un bocal de Noël (la page
+    s'habille pour Noël : sapin, neige, textes de liste de cadeaux). Le navigateur n'envoie jamais cette
     partie au site, ni aux aperçus des messageries. La page l'affiche et ne la
     transmet à personne. Pas de cookie, pas de traceur.
   - Si l'app est installée, le lien l'ouvre directement (liens universels iOS,
@@ -116,9 +117,43 @@
   .langs { margin-top: 8px; }
   .langs button { font: inherit; background: none; border: 0; padding: 0; margin-right: 12px; color: var(--link); cursor: pointer; text-decoration: underline; }
   .langs button[aria-current="true"] { color: var(--ink); font-weight: 800; text-decoration: none; }
+
+  /* Bocal de Noël (k=noel) : le vert du sapin, la neige, une guirlande, et
+     le bocal emballé comme un cadeau. */
+  .jar .bow, .jar .tree, .jar .snowcap, .badge, #snow, .garland { display: none; }
+  body.noel { background: linear-gradient(#1E4A38, #12301F) fixed; color: #FFF8EC; }
+  body.noel .logo, body.noel h1 { color: #FFF8EC; }
+  body.noel h1 .jarname { color: #E8C26A; }
+  body.noel .lead { color: rgba(255, 248, 236, .88); }
+  body.noel .btn { background: #B8322A; border-color: #FFF8EC; color: #FFF8EC; box-shadow: 4px 4px 0 #E8C26A; }
+  body.noel .btn:active { box-shadow: 2px 2px 0 #E8C26A; }
+  body.noel .help { color: rgba(255, 248, 236, .8); }
+  body.noel .help strong { color: #FFF8EC; }
+  body.noel .notice, body.noel .notice strong { color: var(--ink); }
+  body.noel .discover { border-top-color: rgba(255, 248, 236, .25); }
+  body.noel .points span.txt, body.noel footer, body.noel footer a { color: rgba(255, 248, 236, .75); }
+  body.noel .more, body.noel .langs button { color: #E8C26A; }
+  body.noel .langs button[aria-current="true"] { color: #FFF8EC; }
+  body.noel .steps, body.noel .points .icon, body.noel .codebox { color: var(--ink); }
+  body.noel #snow { display: block; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  body.noel main { position: relative; z-index: 1; }
+  body.noel .garland { display: block; position: fixed; top: 0; left: 0; right: 0; height: 18px; z-index: 2; pointer-events: none;
+    background:
+      radial-gradient(circle at 17px 11px, #B8322A 4px, transparent 5px) 0 0 / 68px 18px repeat-x,
+      radial-gradient(circle at 51px 11px, #E8C26A 4px, transparent 5px) 0 0 / 68px 18px repeat-x; }
+  body.noel .badge { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px; background: #B8322A; color: #FFF8EC; font-weight: 800; font-size: 14px; border: 2px solid #FFF8EC; }
+  body.noel .jar { margin-top: 18px; }
+  body.noel .jar .lid { background: #C8362C; border-color: #FFF8EC; }
+  body.noel .jar .glass { background: #CFE3D8; border-color: #FFF8EC; }
+  body.noel .jar .token { display: none; }
+  body.noel .jar .bow { display: block; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 20px; line-height: 1; }
+  body.noel .jar .snowcap { display: block; position: absolute; top: -3px; left: 9px; right: 9px; height: 7px; background: #FFF8EC; border-radius: 6px 6px 3px 3px; }
+  body.noel .jar .tree { display: block; position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-size: 30px; line-height: 1; }
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true"></div>
 <main>
   <a class="logo" href="./">bocal</a>
 
@@ -129,7 +164,11 @@
       <div class="token" style="left:10px;bottom:8px;background:#E1306C"></div>
       <div class="token" style="left:28px;bottom:10px;background:#FCE8B2"></div>
       <div class="token" style="left:17px;bottom:26px;background:#D6EBD3"></div>
+      <div class="snowcap"></div>
+      <div class="bow">🎀</div>
+      <div class="tree">🎄</div>
     </div>
+    <div class="badge" data-t="noelBadge"></div>
     <h1 id="title"></h1>
     <p class="lead" data-t="lead"></p>
     <a class="btn" id="open" href="#" data-t="open"></a>
@@ -225,7 +264,13 @@
         privacy: 'Confidentialité',
         terms: 'Conditions',
         nocookie: 'Aucun cookie, aucun traceur.',
-        doc: 'Invitation Bocal'
+        doc: 'Invitation Bocal',
+        noelBadge: 'Liste de Noël',
+        noelFull: '{name} t’invite à sa liste de Noël « {jar} »',
+        noelName: '{name} t’invite à sa liste de Noël',
+        noelJar: 'On t’invite à la liste de Noël « {jar} »',
+        noelNone: 'On t’invite à une liste de Noël',
+        noelLead: 'Chacun y met ses envies de cadeaux, les autres les réservent en secret : pas de déçus au pied du sapin. Gratuit, jusqu’à 50 personnes.'
       },
       en: {
         titleFull: '{name} invites you to “{jar}”',
@@ -259,7 +304,13 @@
         privacy: 'Privacy',
         terms: 'Terms',
         nocookie: 'No cookies, no trackers.',
-        doc: 'Bocal invite'
+        doc: 'Bocal invite',
+        noelBadge: 'Christmas list',
+        noelFull: '{name} invites you to their Christmas list “{jar}”',
+        noelName: '{name} invites you to their Christmas list',
+        noelJar: 'You’re invited to the Christmas list “{jar}”',
+        noelNone: 'You’re invited to a Christmas list',
+        noelLead: 'Everyone adds their gift wishes, the others reserve them in secret: no disappointed faces under the tree. Free, up to 50 people.'
       },
       nl: {
         titleFull: '{name} nodigt je uit in ‘{jar}’',
@@ -293,7 +344,13 @@
         privacy: 'Privacy',
         terms: 'Voorwaarden',
         nocookie: 'Geen cookies, geen trackers.',
-        doc: 'Uitnodiging Bocal'
+        doc: 'Uitnodiging Bocal',
+        noelBadge: 'Kerstlijst',
+        noelFull: '{name} nodigt je uit voor de kerstlijst ‘{jar}’',
+        noelName: '{name} nodigt je uit voor een kerstlijst',
+        noelJar: 'Je bent uitgenodigd voor de kerstlijst ‘{jar}’',
+        noelNone: 'Je bent uitgenodigd voor een kerstlijst',
+        noelLead: 'Iedereen zet er zijn cadeauwensen in, de anderen reserveren ze in het geheim: geen teleurstellingen onder de boom. Gratis, tot 50 personen.'
       }
     };
 
@@ -315,6 +372,9 @@
     // Code ami (parrainage) de la personne qui invite : p=ABCD2345.
     var friend = (frag.p || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!/^[A-HJ-NP-Z2-9]{8}$/.test(friend)) friend = '';
+    // Bocal de Noël : k=noel.
+    var noel = frag.k === 'noel';
+    if (noel) document.body.classList.add('noel');
     var valid = raw.length === 10 || raw.length === 20;
     var pretty = valid ? raw.match(/.{1,5}/g).join('-') : '';
 
@@ -336,7 +396,9 @@
       });
       if (copied) document.getElementById('copy').textContent = t.copied;
       // Titre : le prénom et le nom du bocal viennent du lien, donc textContent.
-      var key = who && jarName ? 'titleFull' : who ? 'titleName' : jarName ? 'titleJar' : 'titleNone';
+      var key = who && jarName ? 'Full' : who ? 'Name' : jarName ? 'Jar' : 'None';
+      key = (noel ? 'noel' : 'title') + key;
+      if (noel) document.querySelector('.lead[data-t="lead"]').textContent = t.noelLead;
       var title = document.getElementById('title');
       title.textContent = '';
       t[key].split(/(\{name\}|\{jar\})/).forEach(function (piece) {
@@ -406,7 +468,7 @@
     var fallback = location.origin + location.pathname + '#' + pretty +
       (who ? '&n=' + encodeURIComponent(who) : '') +
       (jarName ? '&b=' + encodeURIComponent(jarName) : '') +
-      (friend ? '&p=' + friend : '') + '&app=0';
+      (friend ? '&p=' + friend : '') + (noel ? '&k=noel' : '') + '&app=0';
     var query = friend ? '?p=' + friend : '';
     var link = android
       ? 'intent://join/' + raw + query + '#Intent;scheme=bocal;package=be.gvdh.bocal;S.browser_fallback_url=' +
@@ -464,6 +526,38 @@
         }
       }, 2000);
     });
+
+    // La neige du bocal de Noël (immobile si l'appareil demande moins
+    // d'animations).
+    if (noel) {
+      var canvas = document.getElementById('snow');
+      var ctx = canvas.getContext('2d');
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var flakes = [];
+      for (var f = 0; f < 70; f++) {
+        flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, s: 0.25 + Math.random() * 0.6, w: Math.random() * 6.28 });
+      }
+      var size = function () {
+        canvas.width = innerWidth * devicePixelRatio;
+        canvas.height = innerHeight * devicePixelRatio;
+      };
+      size();
+      addEventListener('resize', size);
+      var draw = function (time) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var t0 = (time || 0) / 1000;
+        flakes.forEach(function (fl) {
+          var y = ((fl.y + (still ? 0 : t0 * fl.s * 0.05)) % 1) * canvas.height;
+          var x = fl.x * canvas.width + Math.sin(t0 * 0.8 + fl.w) * 8 * devicePixelRatio;
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(255, 248, 236, ' + (0.35 + fl.r / 5) + ')';
+          ctx.arc(x, y, fl.r * devicePixelRatio, 0, 6.28);
+          ctx.fill();
+        });
+        if (!still) requestAnimationFrame(draw);
+      };
+      draw(0);
+    }
 
     if (android && !inApp && (frag.app || params.get('app')) !== '0') {
       location.href = link;
