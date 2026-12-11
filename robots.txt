@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /invite
+Disallow: /ami
+
+Sitemap: https://bocal-app.be/sitemap.xml

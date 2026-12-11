@@ -36,7 +36,7 @@
   const COL = {
     ink: hex('#2B1D12'),
     line: hex('#1A110A'),
-    paper: hex('#FBF3E4'),
+    paper: hex('#FBF6EE'),
     surface: [255, 255, 255],
     sticker: hex('#F2C14E'),
     tomato: hex('#E0533D'),
@@ -837,7 +837,7 @@
     const dp = screenPoly(disc);
     if (!dp) return;
     trace(dp);
-    ctx.fillStyle = rgba(shade(hex('#F3E7D0'), c, [0, 0, 1]));
+    ctx.fillStyle = rgba(shade(hex('#F3ECE0'), c, [0, 0, 1]));
     ctx.fill();
     ctx.lineWidth = lw(c, 0.45);
     ctx.stroke();

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bocal · the jar for your links</title>
-<meta name="description" content="Keep the links you send each other, together: restaurants, recipes, videos, weekend ideas… No account, no ads, no trackers.">
+<title>Bocal: the app to keep and share links together</title>
+<meta name="description" content="Restaurants, recipes, videos, trip ideas, Christmas lists: share your links from any app into a shared jar. Free, a first name is enough, end-to-end encrypted.">
 <meta name="theme-color" content="#120B07">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bocal, the jar for your links">
-<meta property="og:description" content="Keep the links you send each other, together: restaurants, recipes, videos… No account, no ads, no trackers.">
+<meta property="og:description" content="The links you send each other, finally sorted: jars of links you fill together, live. Free, end-to-end encrypted.">
 <meta property="og:image" content="https://bocal-app.be/img/og-en.png">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,11 +22,27 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/DMSans-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../fonts/DMSans-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261211n">
 <noscript><style>.journey{height:100svh}.welcome{margin-top:0}.veil,.scroll-cue{display:none}.reveal{opacity:1;transform:none}</style></noscript>
 <script src="../i18n.js" defer></script>
-<script src="../site.js" defer></script>
+<script src="../site.js?v=20261211n" defer></script>
 <script src="../room.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Bocal",
+  "alternateName": "Bocal - le bocal des liens",
+  "description": "Shared jars of links: share a link from any app, the other members see it arrive live.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "iOS, Android",
+  "inLanguage": ["fr", "en", "nl"],
+  "url": "https://bocal-app.be/en/",
+  "image": "https://bocal-app.be/img/og.png",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "downloadUrl": ["https://apps.apple.com/app/id6829795671", "https://play.google.com/store/apps/details?id=be.gvdh.bocal"]
+}
+</script>
 </head>
 <body class="in-room">
 <a class="skip-link" href="#bienvenue">Skip to content</a>
@@ -37,7 +53,9 @@
     <span>bocal</span>
   </a>
   <nav class="nav" aria-label="Sections">
+    <a href="#noel" data-season="noel">Christmas</a>
     <a href="#fonctionnalites">Features</a>
+    <a href="#bocal-plus">Bocal+</a>
     <a href="#vie-privee">Privacy</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -53,7 +71,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5m0-5l-5 5"/></svg>
     <span class="sound-label">Sound</span>
   </button>
-  <a class="btn btn-small store-link" href="#telecharger">Download</a>
+  <a class="btn btn-small store-link" href="#telecharger" data-store-auto>Install</a>
 </header>
 
 <main>
@@ -63,19 +81,20 @@
       <div class="grain" aria-hidden="true"></div>
 
       <div class="hero">
-        <p class="eyebrow"><span class="dot"></span> bocal · the jar for your links</p>
-        <h1>The links you send each other, <mark>finally sorted.</mark></h1>
-        <p class="lead">Restaurants, recipes, videos, weekend ideas: keep them together in jars, and find them again in a tap.</p>
-        <div class="actions">
-          <a class="btn btn-paper" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
+        <h1>Your crew's links, in one jar.</h1>
+        <p class="lead">Share a link from any app, and your whole crew finds it in the same jar.</p>
+        <div class="actions" data-stores>
+          <a class="btn btn-paper" data-store="android" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
             <span>Get it on Google Play</span>
           </a>
-          <a class="btn btn-ghost" href="https://apps.apple.com/app/id6829795671">Get it on the App Store</a>
+          <a class="btn btn-ghost" data-store="ios" href="https://apps.apple.com/app/id6829795671">Get it on the App Store</a>
         </div>
-        <ul class="pills" aria-label="Promises">
-          <li>No account</li><li>No ads</li><li>No trackers</li>
-        </ul>
+        <p class="hero-note">Free, no account, end-to-end encrypted. <a href="#partage">Try it without installing</a></p>
+        <div class="qr-hint">
+          <img src="../img/badges/qr-en.png" alt="QR code to bocal-app.be" width="96" height="96">
+          <p>On a computer? Scan to install Bocal on your phone.</p>
+        </div>
       </div>
 
       <a class="scroll-cue" href="#bienvenue" aria-hidden="true" tabindex="-1">
@@ -88,9 +107,8 @@
   <section class="world welcome" id="bienvenue">
     <div class="wrap welcome-grid">
       <div class="welcome-text">
-        <p class="eyebrow reveal">Welcome to the jar</p>
-        <h2 class="reveal" style="--d:1">A jar is a list of links you <mark>fill together</mark>.</h2>
-        <p class="lead reveal" style="--d:2">Every link arrives with its preview: the image, the title and the site. Everyone sees what's new live, and knows who added what.</p>
+        <h2 class="reveal" style="--d:1">A jar is a list of links you fill together.</h2>
+        <p class="lead reveal" style="--d:2">Every link arrives with its image, its title, the site's name and the first name of whoever added it.</p>
       </div>
       <div class="welcome-visual tilt-scene">
         <div class="tilt" data-tilt>
@@ -112,12 +130,38 @@
     </div>
   </section>
 
+  <section class="world noel" id="noel" data-season="noel" aria-labelledby="noel-title">
+    <div class="wrap feature-grid">
+      <div class="feature-text">
+        <h2 class="reveal" style="--d:1" id="noel-title">The Christmas list where nobody spoils the surprise.</h2>
+        <p class="reveal" style="--d:2">Create a Christmas jar for the family. Everyone adds their gift wishes, the others tap “I'll get it”. Whoever made the wish never sees if it's taken, or by whom.</p>
+        <ul class="checks reveal" style="--d:3">
+          <li>Open until 31 January, free, up to 50 people</li>
+          <li>Sort by person, reactions and random draw</li>
+          <li>Read-only in February, then it leaves the shelf without deleting anything</li>
+        </ul>
+        <p class="reveal" style="--d:4"><a class="btn" href="#telecharger" data-store-auto>Make our Christmas list</a></p>
+      </div>
+      <div class="noel-visual tilt-scene">
+        <div class="tilt" data-tilt="-10,4">
+          <figure class="noel-shot">
+            <div class="phone phone-stack"><div class="phone-screens"><img class="is-on" src="../img/app/en/noel-reserved.webp" alt="The “Family Christmas” jar: Grandma's tea set shows “Reserved by you”." width="600" height="1299" loading="lazy"></div></div>
+            <figcaption><b>You</b> reserve Grandma's tea set.</figcaption>
+          </figure>
+          <figure class="noel-shot" style="--z:90px">
+            <div class="phone phone-stack"><div class="phone-screens"><img class="is-on" src="../img/app/en/noel-author.webp" alt="The same jar as Grandma sees it: her tea set shows no reservation." width="600" height="1299" loading="lazy"></div></div>
+            <figcaption><b>Grandma</b> sees nothing. The surprise holds until the 25th.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="world features" id="fonctionnalites" aria-label="Features">
     <article class="feature feature-builder">
       <div class="wrap feature-grid">
         <div class="feature-text">
-          <p class="num reveal">01</p>
-          <h2 class="reveal" style="--d:1">A jar for every <mark>craving</mark>.</h2>
+          <h2 class="reveal" style="--d:1">A jar for every craving.</h2>
           <p class="reveal" style="--d:2">Create a jar, pick its colour and emoji, and put it on your shelf. Restaurants, this week's recipes, weekend ideas, series to watch, gifts to give: each gets its own jar.</p>
           <p class="hint reveal" style="--d:3">Try it, make your own.</p>
         </div>
@@ -147,44 +191,81 @@
     <article class="feature feature-share" id="partage">
       <div class="wrap">
         <div class="feature-head">
-          <p class="num reveal">02</p>
-          <h2 class="reveal" style="--d:1">Share from <mark>any app</mark>.</h2>
-          <p class="reveal" style="--d:2">A video, a recipe, a listing? No need to open Bocal: the link goes straight into the right jar.</p>
+          <h2>Try sharing right here, nothing to install.</h2>
+          <p>You're reading a recipe in your browser. Put it in a jar just like in the real app: three taps, with sound.</p>
         </div>
-        <div class="share-scroller">
-          <div class="share-sticky">
-            <div class="tilt-scene">
-              <div class="tilt" data-tilt="-12,4">
-                <div class="phone phone-stack" id="share-phone">
-                  <div class="phone-screens">
-                    <img class="is-on" src="../img/screens-en/share-pick.webp" alt="Bocal asks which jar to put the shared video in, and shows the six jars." width="390" height="844" loading="lazy">
-                    <img src="../img/screens-en/share-add.webp" alt="The “Add to Eats” sheet with the shared link and tags to choose." width="390" height="844" loading="lazy">
-                    <img src="../img/screens-en/share-done.webp" alt="“In the jar!”: the link has joined the Eats jar." width="390" height="844" loading="lazy">
+        <div class="demo-grid">
+          <ol class="demo-steps" id="demo-steps">
+            <li class="is-on" data-for="site share" style="--lid:#E0533D">
+              <span class="step-lid" aria-hidden="true"></span>
+              <div><h3>Tap “Share”</h3><p>At the bottom of the recipe page, then pick <b>Bocal</b> in the list of apps.</p></div>
+            </li>
+            <li data-for="pick" style="--lid:#F2C14E">
+              <span class="step-lid" aria-hidden="true"></span>
+              <div><h3>Pick the jar</h3><p>Bocal opens on top of the page, without leaving it.</p></div>
+            </li>
+            <li data-for="done" style="--lid:#4D96D9">
+              <span class="step-lid" aria-hidden="true"></span>
+              <div><h3>It's put away</h3><p>The link drops into the jar with its preview. Your whole crew sees it arrive.</p><button type="button" class="demo-again" data-again>Play the demo again</button></div>
+            </li>
+          </ol>
+          <div class="demo-stage">
+            <div class="phone" id="demo-phone">
+              <div class="phone-screens demo" id="demo" data-state="site"
+                data-coach-site="Tap “Share”" data-coach-share="Pick Bocal" data-coach-pick="Pick a jar"
+                data-done="In the {jar} jar!" data-jar-names="Eats|Recipes|Weekend">
+                <div class="dm-site" aria-label="Recipe page">
+                  <div class="dm-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>recettes-du-dimanche.be</div>
+                  <div class="dm-page">
+                    <p class="dm-brand">Sunday Kitchen</p>
+                    <img class="dm-photo" src="../img/dishes/ramen.webp" alt="" width="192" height="192">
+                    <div class="dm-text">
+                      <p class="dm-title">Homemade ramen in 30 minutes</p>
+                      <p class="dm-meta">Serves 4, 30 min</p>
+                      <p class="dm-h">Ingredients</p>
+                      <ul class="dm-list"><li>200 g noodles</li><li>1 litre broth</li><li>2 soft-boiled eggs</li><li>Spring onion, sesame</li></ul>
+                    </div>
+                  </div>
+                  <div class="dm-bar">
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+                    <button type="button" class="dm-ico dm-share-btn" data-act="share" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v9h14v-9h-1"/></svg></button>
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span>
                   </div>
                 </div>
+                <div class="dm-dim"></div>
+                <div class="dm-sheet dm-share" aria-label="Share">
+                  <span class="dm-grab"></span>
+                  <div class="dm-preview"><img src="../img/dishes/ramen.webp" alt="" width="192" height="192"><span><b>Homemade ramen in 30 minutes</b><small>recettes-du-dimanche.be</small></span></div>
+                  <div class="dm-apps">
+                    <button type="button" class="dm-app dm-bocal" data-act="bocal"><img src="../img/apple-touch-icon.png" alt="" width="180" height="180"><span>Bocal</span></button>
+                    <span class="dm-app"><i style="--c:#5BC46A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H10l-4 3v-3H5z"/></svg></i><span>Messages</span></span>
+                    <span class="dm-app"><i style="--c:#4D96D9"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7l7.5 6 7.5-6"/></svg></i><span>E-mail</span></span>
+                    <span class="dm-app"><i style="--c:#F2C14E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v14H7zM9.5 9h5M9.5 12h5M9.5 15h3"/></svg></i><span>Notes</span></span>
+                  </div>
+                  <span class="dm-row">Copy link</span><span class="dm-row">Add bookmark</span>
+                </div>
+                <div class="dm-sheet dm-pick" aria-label="Which jar?">
+                  <span class="dm-grab"></span>
+                  <p class="dm-pick-title">Which jar?</p>
+                  <div class="dm-pick-link"><img src="../img/dishes/ramen.webp" alt="" width="192" height="192"><span>Homemade ramen in 30 minutes</span></div>
+                  <div class="dm-shelf">
+                    <div class="dm-jars">
+                      <button type="button" class="dm-jar" data-act="jar" data-i="0"><span class="dm-jar-svg"></span></button>
+                      <button type="button" class="dm-jar" data-act="jar" data-i="1"><span class="dm-jar-svg"></span></button>
+                      <button type="button" class="dm-jar" data-act="jar" data-i="2"><span class="dm-jar-svg"></span></button>
+                    </div>
+                    <span class="dm-plank"></span>
+                    <div class="dm-counts"><small>4 links</small><small>3 links</small><small>2 links</small></div>
+                  </div>
+                  <div class="dm-snack" role="status"><b class="dm-done-title"></b><span>Léa and Sam can already see it.</span></div>
+                </div>
+                <img class="dm-fly" src="../img/dishes/ramen.webp" alt="" width="192" height="192">
+                <p class="dm-coach" aria-live="polite"></p>
               </div>
             </div>
           </div>
-          <ol class="share-steps">
-            <li class="share-step is-on" data-step="0">
-              <span class="step-num">1</span>
-              <h3>Tap “Share”</h3>
-              <p>In Instagram, TikTok, YouTube, your browser or a recipe site, pick <b>Bocal</b> from the list.</p>
-              <img class="step-shot" src="../img/screens-en/share-pick.webp" alt="" width="390" height="844" loading="lazy">
-            </li>
-            <li class="share-step" data-step="1">
-              <span class="step-num">2</span>
-              <h3>Pick the jar</h3>
-              <p>Eats, Recipes, Weekend… Add a tag if you like, then “Put it in the jar”.</p>
-              <img class="step-shot" src="../img/screens-en/share-add.webp" alt="" width="390" height="844" loading="lazy">
-            </li>
-            <li class="share-step" data-step="2">
-              <span class="step-num">3</span>
-              <h3>It's put away</h3>
-              <p>The link drops into the jar with its preview. The others see it arrive right away.</p>
-              <img class="step-shot" src="../img/screens-en/share-done.webp" alt="" width="390" height="844" loading="lazy">
-            </li>
-          </ol>
         </div>
       </div>
     </article>
@@ -192,9 +273,8 @@
     <article class="feature feature-live" id="ensemble">
       <div class="wrap feature-grid reverse">
         <div class="feature-text">
-          <p class="num reveal">03</p>
-          <h2 class="reveal" style="--d:1">Together, <mark>live</mark>.</h2>
-          <p class="reveal" style="--d:2">Everyone adds their links, and everyone sees them arrive right away. You know who added what, and when. No more “can you send me that link again?”.</p>
+          <h2 class="reveal" style="--d:1">Together, live.</h2>
+          <p class="reveal" style="--d:2">When Léa adds a restaurant, your jar updates on your phone. No more asking someone to send the link again.</p>
           <div class="live-feed reveal" style="--d:3" aria-live="off">
             <p class="feed-title">In the Eats jar</p>
             <ul id="live-feed"></ul>
@@ -214,8 +294,7 @@
     <article class="feature feature-invite" id="inviter">
       <div class="wrap feature-grid">
         <div class="feature-text">
-          <p class="num reveal">04</p>
-          <h2 class="reveal" style="--d:1">Invite them with <mark>one link</mark>.</h2>
+          <h2 class="reveal" style="--d:1">Invite them with one link.</h2>
           <p class="reveal" style="--d:2">Send the jar's link, or have them scan its QR code. They land in the jar and can see and add links right away. “New code” disables the old one whenever you like.</p>
         </div>
         <div class="invite-visual tilt-scene">
@@ -238,8 +317,7 @@
     <article class="feature feature-find" id="retrouver">
       <div class="wrap">
         <div class="feature-head">
-          <p class="num reveal">05</p>
-          <h2 class="reveal" style="--d:1">Find everything <mark>at a glance</mark>.</h2>
+          <h2 class="reveal" style="--d:1">Sort and find your links.</h2>
         </div>
         <div class="bento">
           <div class="tile tile-tags reveal" style="--d:1">
@@ -275,34 +353,175 @@
         </div>
       </div>
     </article>
+    <article class="feature feature-decide" id="decider">
+      <div class="wrap">
+        <div class="feature-head">
+          <h2 class="reveal" style="--d:1">A jar also helps you decide together.</h2>
+          <p class="reveal" style="--d:2">For Saturday's restaurant or Sophie's present, the jar helps you settle it.</p>
+        </div>
+        <div class="decide">
+          <div class="tile reveal" style="--d:1">
+            <h3>The random draw</h3>
+            <p>A real die at the top of the jar. The jar picks, and everyone sees the draw at the same time.</p>
+            <img class="tile-shot" src="../img/app/en/draw.webp" alt="Random draw in the “Our restaurants” jar: the hidden ramen spot behind the station is picked." width="600" height="1299" loading="lazy">
+          </div>
+          <div class="tile reveal" style="--d:2">
+            <h3>Reactions</h3>
+            <p>Thumbs up, thumbs down and a comment on every link: you see right away what people like.</p>
+            <img class="tile-shot" src="../img/app/en/votes.webp" alt="The “Sophie's present” jar: every idea has its thumbs up and comments." width="600" height="1299" loading="lazy">
+          </div>
+          <div class="tile reveal" style="--d:3">
+            <h3>“Tried”</h3>
+            <p>Mark the restaurants and recipes you've tried, and filter what's left to try.</p>
+            <img class="tile-shot" src="../img/app/en/tried.webp" alt="The “Our restaurants” jar filtered on “Not tried”, the ramen marked “Tried”." width="600" height="1299" loading="lazy">
+          </div>
+        </div>
+        <ul class="extras reveal">
+          <li><b>Notifications</b> New links, reactions to yours, an evening summary.</li>
+          <li><b>Search</b> In one jar, or in all of them at once.</li>
+          <li><b>Dark mode</b> For evenings on the sofa.</li>
+          <li><b>Everywhere</b> iPhone, iPad, Android, tablets and foldables.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="world devices" id="appareils" aria-labelledby="devices-title">
+    <div class="wrap">
+      <div class="feature-head">
+        <h2 id="devices-title">The same jar on your phone, your tablet and your foldable.</h2>
+        <p>iPhone, iPad, Android phones and tablets, foldables open or closed, portrait or landscape: the shelf fits the size of the screen.</p>
+      </div>
+      <div class="device-row">
+        <figure class="device device-tablet">
+          <div class="device-frame"><img src="../img/app/en/device-ipad.webp" alt="Bocal on a tablet in landscape: two shelves of jars." width="1100" height="825" loading="lazy"></div>
+          <figcaption>Tablet, landscape</figcaption>
+        </figure>
+        <figure class="device device-fold">
+          <div class="device-frame"><img src="../img/app/en/device-duo.webp" alt="Bocal on an unfolded foldable, in the Dim light scene: six jars on one shelf." width="1100" height="774" loading="lazy"></div>
+          <figcaption>Foldable, unfolded, Dim light scene</figcaption>
+        </figure>
+        <figure class="device device-phone">
+          <div class="device-frame"><img src="../img/app/en/theme-retro.webp" alt="Bocal on a phone, in the Retro scene." width="600" height="1299" loading="lazy"></div>
+          <figcaption>Phone, Retro scene</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="world plus" id="bocal-plus" aria-labelledby="plus-title">
+    <div class="wrap">
+      <div class="feature-head">
+        <h2 class="reveal" style="--d:1" id="plus-title">Free to start. Bocal+ for good.</h2>
+        <p class="reveal" style="--d:2">No subscription: you buy Bocal+ once.</p>
+      </div>
+      <div class="themes-try">
+        <div class="tilt-scene">
+          <div class="tilt" data-tilt="-12,4">
+            <div class="phone phone-stack" id="theme-phone">
+              <div class="phone-screens">
+                <img class="is-on" data-theme="jungle" src="../img/app/en/theme-jungle.webp" alt="Bocal's home screen in the Jungle scene." width="600" height="1299" loading="lazy">
+                <img data-theme="retro" src="../img/app/en/theme-retro.webp" alt="Bocal's home screen in the Retro scene." width="600" height="1299" loading="lazy">
+                <img data-theme="tamise" src="../img/app/en/theme-tamise.webp" alt="Bocal's home screen in the Dim light scene." width="600" height="1299" loading="lazy">
+                <img data-theme="industriel" src="../img/app/en/theme-industriel.webp" alt="Bocal's home screen in the Industrial scene." width="600" height="1299" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="themes-text">
+          <h3>Try the home scenes</h3>
+          <p>Every scene is painted and moves: butterflies fly, the record spins, the neon buzzes.</p>
+          <div class="theme-pick" role="group" aria-label="Home scene">
+            <button type="button" aria-pressed="true" data-theme-pick="jungle">Jungle</button>
+            <button type="button" aria-pressed="false" data-theme-pick="retro">Retro</button>
+            <button type="button" aria-pressed="false" data-theme-pick="tamise">Dim light</button>
+            <button type="button" aria-pressed="false" data-theme-pick="industriel">Industrial</button>
+          </div>
+          <p class="small-print">Also Christmas, Geek gamer and the free light-wood Classic.</p>
+        </div>
+      </div>
+      <div class="plans">
+        <div class="tile plan reveal" style="--d:1">
+          <h3>Free</h3>
+          <p class="price">€0</p>
+          <ul class="checks">
+            <li>10 jars, 5 people per jar</li>
+            <li>Sharing, live updates, random draw, reactions</li>
+            <li>End-to-end encryption</li>
+            <li>Christmas jars for up to 50 people</li>
+          </ul>
+        </div>
+        <div class="tile plan plan-plus reveal" style="--d:2">
+          <p class="offer" data-offer hidden>Year-end offer: <b>€1.99</b> instead of €4.99, until 31 December</p>
+          <h3 class="plus-title"><img src="../img/badges/plus.webp" alt="" width="40" height="40">Bocal+</h3>
+          <p class="price"><span data-price>€4.99</span> <small>once, for good</small></p>
+          <ul class="checks">
+            <li>The animated home scenes: Retro, Jungle, Dim light, Industrial, Christmas…</li>
+            <li>20 jars, 15 people per jar</li>
+            <li>12 colours, emojis and labels, tags of your own per jar</li>
+            <li>30-day bin and reminders on a link</li>
+            <li>Jar locked by face, fingerprint or a code</li>
+          </ul>
+          <p class="plan-note"><img class="inline-badge" src="../img/badges/plus.webp" alt="" width="20" height="20">The golden “+” shows next to your name, on your links and reactions. In the jars you create, your people also get the colours, the tags and the 15 places. Scenes also sold one by one, €0.99 each.</p>
+        </div>
+      </div>
+      <div class="support">
+        <div class="support-text">
+          <h3>Fill the jar</h3>
+          <p>Want to support Bocal? A €1.99, €4.99 or €9.99 donation adds a badge next to your name.</p>
+        </div>
+        <ul class="badge-row">
+          <li><img src="../img/badges/don-graine.webp" alt="" width="96" height="96"><span>Seed</span></li>
+          <li><img src="../img/badges/don-confiture.webp" alt="" width="96" height="96"><span>Jam</span></li>
+          <li><img src="../img/badges/don-lucioles.webp" alt="" width="96" height="96"><span>Fireflies</span></li>
+          <li><img src="../img/badges/don-miel.webp" alt="" width="96" height="96"><span>Faithful honey</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="world referral" id="parrainage" aria-labelledby="referral-title">
+    <div class="wrap feature-grid">
+      <div class="feature-text">
+        <h2 class="reveal" style="--d:1" id="referral-title">Invite your friends, your shelf grows.</h2>
+        <p class="reveal" style="--d:2">In settings, “Invite friends” gives you a code and a link. Every friend who becomes active earns you something.</p>
+        <p class="small-print reveal" style="--d:3">A friend is active once they've added a link or joined a jar, and opened the app on two different days.</p>
+      </div>
+      <ol class="ladder">
+        <li><img src="../img/badges/passeur-1.webp" alt="" width="96" height="96"><b>1 friend</b><span>+1 jar on your shelf (up to 20 more) and the Sharer badge</span></li>
+        <li><img src="../img/badges/passeur-3.webp" alt="" width="96" height="96"><b>3 friends</b><span>A scene of your choice and the Super sharer badge</span></li>
+        <li><img class="thumb" src="../img/app/en/theme-tamise.webp" alt="" width="600" height="1299" loading="lazy"><b>5 friends</b><span>A second scene</span></li>
+        <li class="passeur"><img src="../img/badges/passeur-10.webp" alt="" width="96" height="96"><b>10 friends</b><span>The Golden sharer badge, next to your name</span></li>
+      </ol>
+    </div>
   </section>
 
   <section class="privacy" id="vie-privee">
     <div class="wrap">
-      <p class="eyebrow reveal">Privacy</p>
-      <h2 class="reveal" style="--d:1">No account, no ads, <mark>no trackers</mark>.</h2>
-      <p class="lead reveal" style="--d:2">Bocal keeps your links, nothing else. No ad profile, no e-mail to give, no password to remember.</p>
+      <h2 class="reveal" style="--d:1">Your links are your jar's business.</h2>
+      <p class="lead reveal" style="--d:2">You can export or delete your data at any time, from settings.</p>
       <div class="promises">
         <div class="promise reveal" style="--d:1">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6"/><circle cx="17" cy="23" r="4"/><path d="M11 32c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5M27 21h9M27 27h6"/></svg>
-          <h3>A first name is enough</h3>
-          <p>Just a first name, so the others know who added what. No e-mail, no password.</p>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="21" width="26" height="19" rx="5"/><path d="M17 21v-5a7 7 0 0 1 14 0v5M24 29v4"/></svg>
+          <h3>End-to-end encrypted</h3>
+          <p>Links, titles, images and comments can only be read by the jar's members. We can't read them.</p>
         </div>
         <div class="promise reveal" style="--d:2">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M12.7 12.7l22.6 22.6"/></svg>
-          <h3>No ads, no cookies</h3>
-          <p>No analytics, no trackers. Not in the app, not on this site.</p>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6"/><circle cx="17" cy="23" r="4"/><path d="M11 32c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5M27 21h9M27 27h6"/></svg>
+          <h3>A first name is enough</h3>
+          <p>Your first name shows who added what. The app asks for neither an e-mail nor a password.</p>
         </div>
         <div class="promise reveal" style="--d:3">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M12.7 12.7l22.6 22.6"/></svg>
+          <h3>No ads or trackers</h3>
+          <p>The app and this site use no analytics tools.</p>
+        </div>
+        <div class="promise reveal" style="--d:4">
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><g class="stars"><circle cx="24" cy="11.5" r="1.8"/><circle cx="30.3" cy="13.2" r="1.8"/><circle cx="34.8" cy="17.7" r="1.8"/><circle cx="36.5" cy="24" r="1.8"/><circle cx="34.8" cy="30.3" r="1.8"/><circle cx="30.3" cy="34.8" r="1.8"/><circle cx="24" cy="36.5" r="1.8"/><circle cx="17.7" cy="34.8" r="1.8"/><circle cx="13.2" cy="30.3" r="1.8"/><circle cx="11.5" cy="24" r="1.8"/><circle cx="13.2" cy="17.7" r="1.8"/><circle cx="17.7" cy="13.2" r="1.8"/></g></svg>
           <h3>Your data stays in Europe</h3>
           <p>Jars and links are hosted in the European Union. Nothing is sold.</p>
         </div>
-        <div class="promise reveal" style="--d:4">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28M19 14v-4h10v4M14 14l2 24h16l2-24M21 20v12M27 20v12"/></svg>
-          <h3>Erase everything, in one tap</h3>
-          <p>“Delete my data” erases your first name and your place in your jars, from the app's settings.</p>
-        </div>
+        
       </div>
       <p class="privacy-more reveal"><a href="privacy.html">Read the privacy policy</a></p>
     </div>
@@ -311,21 +530,28 @@
   <section class="world faq" id="faq">
     <div class="wrap faq-grid">
       <div>
-        <p class="eyebrow reveal">Questions</p>
-        <h2 class="reveal" style="--d:1">Everything you might <mark>wonder</mark>.</h2>
+        <h2 class="reveal" style="--d:1">Frequently asked questions about Bocal</h2>
       </div>
       <div class="faq-list">
         <details class="reveal">
           <summary>Is it free?</summary>
-          <p>Yes. Bocal is free, with no ads.</p>
+          <p>Yes, with no ads: 10 jars, 5 people per jar, every sharing feature. Bocal+ is a one-time purchase (no subscription) for more jars, more places and the scenes.</p>
         </details>
         <details class="reveal">
           <summary>Do I need an account?</summary>
-          <p>No. A first name is enough: no e-mail, no password.</p>
+          <p>No, a first name is enough.</p>
         </details>
         <details class="reveal">
           <summary>Do my friends need the app?</summary>
           <p>Yes, to see the jar and add links to it. Send them the invite link: it takes them straight into the jar.</p>
+        </details>
+        <details class="reveal">
+          <summary>How does the Christmas jar work?</summary>
+          <p>In “New jar”, tick “Christmas list”. Everyone adds their wishes, the others tap “I'll get it”. The author of a wish never sees if it's reserved. It's open until 31 January, read-only in February.</p>
+        </details>
+        <details class="reveal">
+          <summary>Are my links private?</summary>
+          <p>Yes. They're end-to-end encrypted: only the jar's members can read them.</p>
         </details>
         <details class="reveal">
           <summary>What links can I keep?</summary>
@@ -336,8 +562,8 @@
           <p>No. On Android with the same Google account (your backup restored), or on iPhone with the same Apple Account (iCloud Keychain turned on), Bocal finds you on its own. Otherwise, create your recovery code beforehand (in the settings) and tap “I have a recovery code” on the new phone: you get your account and all your jars back.</p>
         </details>
         <details class="reveal">
-          <summary>What about iPhone?</summary>
-          <p>Yes: the iPhone app is on the <a href="https://apps.apple.com/app/id6829795671">App Store</a>. With your recovery code, you can switch from Android to iPhone without losing anything.</p>
+          <summary>And on iPhone, iPad or a foldable?</summary>
+          <p>Yes: the app is on the <a href="https://apps.apple.com/app/id6829795671">App Store</a> (iPhone and iPad) and on <a href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">Google Play</a> (phones, tablets and foldables). With your recovery code, you move from Android to iPhone without losing anything.</p>
         </details>
       </div>
     </div>
@@ -349,14 +575,18 @@
         <div class="cta-jars"></div>
         <div class="cta-plank"></div>
       </div>
-      <h2 class="reveal">Your first jar <mark>is waiting</mark>.</h2>
-      <p class="lead reveal" style="--d:1">Install Bocal, create your first jar, and invite the people you swap the most links with.</p>
-      <div class="actions reveal" style="--d:2">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
+      <h2 class="reveal">Create your crew's jar.</h2>
+      <p class="lead reveal" style="--d:1">Install the app, create a jar and send the invite link to the people you swap the most links with.</p>
+      <div class="actions reveal" style="--d:2" data-stores>
+        <a class="btn" data-store="android" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           <span>Get it on Google Play</span>
         </a>
-        <a class="btn btn-ghost" href="https://apps.apple.com/app/id6829795671">Get it on the App Store</a>
+        <a class="btn btn-ghost" data-store="ios" href="https://apps.apple.com/app/id6829795671">Get it on the App Store</a>
+      </div>
+      <div class="qr-hint qr-hint-light">
+        <img src="../img/badges/qr-en.png" alt="QR code to bocal-app.be" width="96" height="96">
+        <p>On a computer? Scan this code with your phone to install Bocal.</p>
       </div>
       <p class="cta-note reveal" style="--d:3">Already invited? Open the link you were sent: it takes you straight into the jar.</p>
     </div>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bocal · de bokaal voor je links</title>
-<meta name="description" content="Bewaar samen de links die jullie elkaar sturen: restaurants, recepten, video's, weekendideeën… Zonder account, zonder reclame, zonder trackers.">
+<title>Bocal: de app om samen links te bewaren en te delen</title>
+<meta name="description" content="Restaurants, recepten, video's, reisideeën, kerstlijstjes: deel je links vanuit eender welke app in een gedeelde bokaal. Gratis, een voornaam volstaat, end-to-end versleuteld.">
 <meta name="theme-color" content="#120B07">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bocal, de bokaal voor je links">
-<meta property="og:description" content="Bewaar samen de links die jullie elkaar sturen: restaurants, recepten, video's… Zonder account, zonder reclame, zonder trackers.">
+<meta property="og:description" content="De links die jullie elkaar sturen, eindelijk netjes: bokalen vol links die je samen vult, live. Gratis, end-to-end versleuteld.">
 <meta property="og:image" content="https://bocal-app.be/img/og-nl.png">
 <meta property="og:locale" content="nl_BE">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,11 +22,27 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/DMSans-ExtraBold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../fonts/DMSans-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=20261211n">
 <noscript><style>.journey{height:100svh}.welcome{margin-top:0}.veil,.scroll-cue{display:none}.reveal{opacity:1;transform:none}</style></noscript>
 <script src="../i18n.js" defer></script>
-<script src="../site.js" defer></script>
+<script src="../site.js?v=20261211n" defer></script>
 <script src="../room.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Bocal",
+  "alternateName": "Bocal - le bocal des liens",
+  "description": "Gedeelde bokalen vol links: deel een link vanuit eender welke app, de andere leden zien hem live binnenkomen.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "iOS, Android",
+  "inLanguage": ["fr", "en", "nl"],
+  "url": "https://bocal-app.be/nl/",
+  "image": "https://bocal-app.be/img/og.png",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "downloadUrl": ["https://apps.apple.com/app/id6829795671", "https://play.google.com/store/apps/details?id=be.gvdh.bocal"]
+}
+</script>
 </head>
 <body class="in-room">
 <a class="skip-link" href="#bienvenue">Naar de inhoud</a>
@@ -37,7 +53,9 @@
     <span>bocal</span>
   </a>
   <nav class="nav" aria-label="Secties">
+    <a href="#noel" data-season="noel">Kerst</a>
     <a href="#fonctionnalites">Functies</a>
+    <a href="#bocal-plus">Bocal+</a>
     <a href="#vie-privee">Privacy</a>
     <a href="#faq">Vragen</a>
   </nav>
@@ -53,7 +71,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5m0-5l-5 5"/></svg>
     <span class="sound-label">Geluid</span>
   </button>
-  <a class="btn btn-small store-link" href="#telecharger">Downloaden</a>
+  <a class="btn btn-small store-link" href="#telecharger" data-store-auto>Installeren</a>
 </header>
 
 <main>
@@ -63,19 +81,20 @@
       <div class="grain" aria-hidden="true"></div>
 
       <div class="hero">
-        <p class="eyebrow"><span class="dot"></span> bocal · de bokaal voor je links</p>
-        <h1>De links die jullie elkaar sturen, <mark>eindelijk netjes.</mark></h1>
-        <p class="lead">Restaurants, recepten, video's, weekendideeën: bewaar ze samen in bokalen en vind ze terug met één tik.</p>
-        <div class="actions">
-          <a class="btn btn-paper" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
+        <h1>De links van je vrienden, in één bokaal.</h1>
+        <p class="lead">Deel een link vanuit eender welke app, en je hele bende vindt hem terug in dezelfde bokaal.</p>
+        <div class="actions" data-stores>
+          <a class="btn btn-paper" data-store="android" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
             <span>Download op Google Play</span>
           </a>
-          <a class="btn btn-ghost" href="https://apps.apple.com/app/id6829795671">Download in de App Store</a>
+          <a class="btn btn-ghost" data-store="ios" href="https://apps.apple.com/app/id6829795671">Download in de App Store</a>
         </div>
-        <ul class="pills" aria-label="Beloftes">
-          <li>Geen account</li><li>Geen reclame</li><li>Geen trackers</li>
-        </ul>
+        <p class="hero-note">Gratis, zonder account, end-to-end versleuteld. <a href="#partage">Probeer zonder te installeren</a></p>
+        <div class="qr-hint">
+          <img src="../img/badges/qr-nl.png" alt="QR-code naar bocal-app.be" width="96" height="96">
+          <p>Op een computer? Scan om Bocal op je telefoon te installeren.</p>
+        </div>
       </div>
 
       <a class="scroll-cue" href="#bienvenue" aria-hidden="true" tabindex="-1">
@@ -88,9 +107,8 @@
   <section class="world welcome" id="bienvenue">
     <div class="wrap welcome-grid">
       <div class="welcome-text">
-        <p class="eyebrow reveal">Welkom in de bokaal</p>
-        <h2 class="reveal" style="--d:1">Een bokaal is een lijst met links die je <mark>samen vult</mark>.</h2>
-        <p class="lead reveal" style="--d:2">Elke link komt binnen met een voorbeeld: de afbeelding, de titel en de site. Iedereen ziet live wat er nieuw is en weet wie wat toevoegde.</p>
+        <h2 class="reveal" style="--d:1">Een bokaal is een lijst met links die je samen vult.</h2>
+        <p class="lead reveal" style="--d:2">Elke link komt binnen met zijn afbeelding, zijn titel, de naam van de site en de voornaam van wie hem toevoegde.</p>
       </div>
       <div class="welcome-visual tilt-scene">
         <div class="tilt" data-tilt>
@@ -112,12 +130,38 @@
     </div>
   </section>
 
+  <section class="world noel" id="noel" data-season="noel" aria-labelledby="noel-title">
+    <div class="wrap feature-grid">
+      <div class="feature-text">
+        <h2 class="reveal" style="--d:1" id="noel-title">Het kerstlijstje waar niemand de verrassing verklapt.</h2>
+        <p class="reveal" style="--d:2">Maak een kerstbokaal voor de familie. Iedereen zet er zijn cadeauwensen in, de anderen tikken op ‘Ik reserveer’. Wie de wens deed, ziet nooit of hij genomen is, noch door wie.</p>
+        <ul class="checks reveal" style="--d:3">
+          <li>Open tot 31 januari, gratis, tot 50 mensen</li>
+          <li>Sorteren per persoon, reacties en loting</li>
+          <li>Alleen-lezen in februari, daarna verdwijnt hij van de plank zonder iets te wissen</li>
+        </ul>
+        <p class="reveal" style="--d:4"><a class="btn" href="#telecharger" data-store-auto>Maak ons kerstlijstje</a></p>
+      </div>
+      <div class="noel-visual tilt-scene">
+        <div class="tilt" data-tilt="-10,4">
+          <figure class="noel-shot">
+            <div class="phone phone-stack"><div class="phone-screens"><img class="is-on" src="../img/app/nl/noel-reserved.webp" alt="De bokaal ‘Kerst met de familie’: de theedoos van oma toont ‘Gereserveerd door jou’." width="600" height="1299" loading="lazy"></div></div>
+            <figcaption><b>Jij</b> reserveert de theedoos van oma.</figcaption>
+          </figure>
+          <figure class="noel-shot" style="--z:90px">
+            <div class="phone phone-stack"><div class="phone-screens"><img class="is-on" src="../img/app/nl/noel-author.webp" alt="Dezelfde bokaal gezien door oma: haar theedoos toont geen reservatie." width="600" height="1299" loading="lazy"></div></div>
+            <figcaption><b>Oma</b> ziet niets. De verrassing houdt stand tot de 25e.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="world features" id="fonctionnalites" aria-label="Functies">
     <article class="feature feature-builder">
       <div class="wrap feature-grid">
         <div class="feature-text">
-          <p class="num reveal">01</p>
-          <h2 class="reveal" style="--d:1">Een bokaal voor elke <mark>goesting</mark>.</h2>
+          <h2 class="reveal" style="--d:1">Een bokaal voor elke goesting.</h2>
           <p class="reveal" style="--d:2">Maak een bokaal, kies een kleur en een emoji en zet hem op je plank. Restaurants, de recepten van de week, weekendideeën, series om te kijken, cadeaus om te geven: elk zijn eigen bokaal.</p>
           <p class="hint reveal" style="--d:3">Probeer het, maak de jouwe.</p>
         </div>
@@ -147,44 +191,81 @@
     <article class="feature feature-share" id="partage">
       <div class="wrap">
         <div class="feature-head">
-          <p class="num reveal">02</p>
-          <h2 class="reveal" style="--d:1">Deel vanuit <mark>eender welke app</mark>.</h2>
-          <p class="reveal" style="--d:2">Een video, een recept, een zoekertje? Je hoeft Bocal niet te openen: de link gaat meteen in de juiste bokaal.</p>
+          <h2>Probeer het delen hier, zonder iets te installeren.</h2>
+          <p>Je leest een recept in je browser. Stop het in een bokaal zoals in de echte app: drie tikken, met geluid.</p>
         </div>
-        <div class="share-scroller">
-          <div class="share-sticky">
-            <div class="tilt-scene">
-              <div class="tilt" data-tilt="-12,4">
-                <div class="phone phone-stack" id="share-phone">
-                  <div class="phone-screens">
-                    <img class="is-on" src="../img/screens-nl/share-pick.webp" alt="Bocal vraagt in welke bokaal de gedeelde video moet, en toont de zes bokalen." width="390" height="844" loading="lazy">
-                    <img src="../img/screens-nl/share-add.webp" alt="Het blad ‘Toevoegen aan Restos’ met de gedeelde link en tags om te kiezen." width="390" height="844" loading="lazy">
-                    <img src="../img/screens-nl/share-done.webp" alt="‘In de bokaal!’: de link zit nu in de bokaal Restos." width="390" height="844" loading="lazy">
+        <div class="demo-grid">
+          <ol class="demo-steps" id="demo-steps">
+            <li class="is-on" data-for="site share" style="--lid:#E0533D">
+              <span class="step-lid" aria-hidden="true"></span>
+              <div><h3>Tik op ‘Delen’</h3><p>Onderaan de receptpagina, kies dan <b>Bocal</b> in de lijst met apps.</p></div>
+            </li>
+            <li data-for="pick" style="--lid:#F2C14E">
+              <span class="step-lid" aria-hidden="true"></span>
+              <div><h3>Kies de bokaal</h3><p>Bocal opent boven de pagina, zonder ze te verlaten.</p></div>
+            </li>
+            <li data-for="done" style="--lid:#4D96D9">
+              <span class="step-lid" aria-hidden="true"></span>
+              <div><h3>Opgeborgen</h3><p>De link valt in de bokaal met zijn voorbeeld. Je hele bende ziet hem binnenkomen.</p><button type="button" class="demo-again" data-again>Demo opnieuw spelen</button></div>
+            </li>
+          </ol>
+          <div class="demo-stage">
+            <div class="phone" id="demo-phone">
+              <div class="phone-screens demo" id="demo" data-state="site"
+                data-coach-site="Tik op ‘Delen’" data-coach-share="Kies Bocal" data-coach-pick="Kies een bokaal"
+                data-done="In de bokaal {jar}!" data-jar-names="Restos|Recepten|Weekend">
+                <div class="dm-site" aria-label="Receptpagina">
+                  <div class="dm-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8.5a3.5 3.5 0 0 1 7 0V11"/></svg>recettes-du-dimanche.be</div>
+                  <div class="dm-page">
+                    <p class="dm-brand">Zondag in de keuken</p>
+                    <img class="dm-photo" src="../img/dishes/ramen.webp" alt="" width="192" height="192">
+                    <div class="dm-text">
+                      <p class="dm-title">Zelfgemaakte ramen in 30 minuten</p>
+                      <p class="dm-meta">4 personen, 30 min</p>
+                      <p class="dm-h">Ingrediënten</p>
+                      <ul class="dm-list"><li>200 g noedels</li><li>1 liter bouillon</li><li>2 zachtgekookte eieren</li><li>Lente-ui, sesam</li></ul>
+                    </div>
+                  </div>
+                  <div class="dm-bar">
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+                    <button type="button" class="dm-ico dm-share-btn" data-act="share" aria-label="Delen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v9h14v-9h-1"/></svg></button>
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></span>
+                    <span class="dm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/></svg></span>
                   </div>
                 </div>
+                <div class="dm-dim"></div>
+                <div class="dm-sheet dm-share" aria-label="Delen">
+                  <span class="dm-grab"></span>
+                  <div class="dm-preview"><img src="../img/dishes/ramen.webp" alt="" width="192" height="192"><span><b>Zelfgemaakte ramen in 30 minuten</b><small>recettes-du-dimanche.be</small></span></div>
+                  <div class="dm-apps">
+                    <button type="button" class="dm-app dm-bocal" data-act="bocal"><img src="../img/apple-touch-icon.png" alt="" width="180" height="180"><span>Bocal</span></button>
+                    <span class="dm-app"><i style="--c:#5BC46A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H10l-4 3v-3H5z"/></svg></i><span>Berichten</span></span>
+                    <span class="dm-app"><i style="--c:#4D96D9"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7l7.5 6 7.5-6"/></svg></i><span>E-mail</span></span>
+                    <span class="dm-app"><i style="--c:#F2C14E"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10v14H7zM9.5 9h5M9.5 12h5M9.5 15h3"/></svg></i><span>Notities</span></span>
+                  </div>
+                  <span class="dm-row">Link kopiëren</span><span class="dm-row">Bladwijzer toevoegen</span>
+                </div>
+                <div class="dm-sheet dm-pick" aria-label="In welke bokaal?">
+                  <span class="dm-grab"></span>
+                  <p class="dm-pick-title">In welke bokaal?</p>
+                  <div class="dm-pick-link"><img src="../img/dishes/ramen.webp" alt="" width="192" height="192"><span>Zelfgemaakte ramen in 30 minuten</span></div>
+                  <div class="dm-shelf">
+                    <div class="dm-jars">
+                      <button type="button" class="dm-jar" data-act="jar" data-i="0"><span class="dm-jar-svg"></span></button>
+                      <button type="button" class="dm-jar" data-act="jar" data-i="1"><span class="dm-jar-svg"></span></button>
+                      <button type="button" class="dm-jar" data-act="jar" data-i="2"><span class="dm-jar-svg"></span></button>
+                    </div>
+                    <span class="dm-plank"></span>
+                    <div class="dm-counts"><small>4 links</small><small>3 links</small><small>2 links</small></div>
+                  </div>
+                  <div class="dm-snack" role="status"><b class="dm-done-title"></b><span>Léa en Sam zien hem al.</span></div>
+                </div>
+                <img class="dm-fly" src="../img/dishes/ramen.webp" alt="" width="192" height="192">
+                <p class="dm-coach" aria-live="polite"></p>
               </div>
             </div>
           </div>
-          <ol class="share-steps">
-            <li class="share-step is-on" data-step="0">
-              <span class="step-num">1</span>
-              <h3>Tik op ‘Delen’</h3>
-              <p>In Instagram, TikTok, YouTube, je browser of een receptensite kies je <b>Bocal</b> in de lijst.</p>
-              <img class="step-shot" src="../img/screens-nl/share-pick.webp" alt="" width="390" height="844" loading="lazy">
-            </li>
-            <li class="share-step" data-step="1">
-              <span class="step-num">2</span>
-              <h3>Kies de bokaal</h3>
-              <p>Restos, Recepten, Weekend… Voeg een tag toe als je wil, en dan ‘In de bokaal stoppen’.</p>
-              <img class="step-shot" src="../img/screens-nl/share-add.webp" alt="" width="390" height="844" loading="lazy">
-            </li>
-            <li class="share-step" data-step="2">
-              <span class="step-num">3</span>
-              <h3>Opgeborgen</h3>
-              <p>De link valt in de bokaal met een voorbeeld. De anderen zien hem meteen binnenkomen.</p>
-              <img class="step-shot" src="../img/screens-nl/share-done.webp" alt="" width="390" height="844" loading="lazy">
-            </li>
-          </ol>
         </div>
       </div>
     </article>
@@ -192,9 +273,8 @@
     <article class="feature feature-live" id="ensemble">
       <div class="wrap feature-grid reverse">
         <div class="feature-text">
-          <p class="num reveal">03</p>
-          <h2 class="reveal" style="--d:1">Samen, <mark>live</mark>.</h2>
-          <p class="reveal" style="--d:2">Iedereen voegt zijn links toe en iedereen ziet ze meteen binnenkomen. Je weet wie wat toevoegde, en wanneer. Gedaan met ‘kan je me die link nog eens sturen?’.</p>
+          <h2 class="reveal" style="--d:1">Samen, live.</h2>
+          <p class="reveal" style="--d:2">Als Léa een restaurant toevoegt, wordt je bokaal op je telefoon bijgewerkt. Je hoeft niemand meer te vragen om de link opnieuw te sturen.</p>
           <div class="live-feed reveal" style="--d:3" aria-live="off">
             <p class="feed-title">In de bokaal Restos</p>
             <ul id="live-feed"></ul>
@@ -214,8 +294,7 @@
     <article class="feature feature-invite" id="inviter">
       <div class="wrap feature-grid">
         <div class="feature-text">
-          <p class="num reveal">04</p>
-          <h2 class="reveal" style="--d:1">Nodig ze uit met <mark>één link</mark>.</h2>
+          <h2 class="reveal" style="--d:1">Nodig ze uit met één link.</h2>
           <p class="reveal" style="--d:2">Stuur de link van de bokaal of laat de QR-code scannen. De persoon komt in de bokaal terecht en kan meteen links bekijken en toevoegen. ‘Nieuwe code’ schakelt de oude uit wanneer je wil.</p>
         </div>
         <div class="invite-visual tilt-scene">
@@ -238,8 +317,7 @@
     <article class="feature feature-find" id="retrouver">
       <div class="wrap">
         <div class="feature-head">
-          <p class="num reveal">05</p>
-          <h2 class="reveal" style="--d:1">Vind alles <mark>in één oogopslag</mark>.</h2>
+          <h2 class="reveal" style="--d:1">Je links sorteren en terugvinden.</h2>
         </div>
         <div class="bento">
           <div class="tile tile-tags reveal" style="--d:1">
@@ -275,34 +353,175 @@
         </div>
       </div>
     </article>
+    <article class="feature feature-decide" id="decider">
+      <div class="wrap">
+        <div class="feature-head">
+          <h2 class="reveal" style="--d:1">Een bokaal helpt ook om samen te beslissen.</h2>
+          <p class="reveal" style="--d:2">Voor het restaurant van zaterdag of het cadeau voor Sophie helpt de bokaal kiezen.</p>
+        </div>
+        <div class="decide">
+          <div class="tile reveal" style="--d:1">
+            <h3>De loting</h3>
+            <p>Een echte dobbelsteen bovenaan de bokaal. De bokaal kiest, en iedereen ziet de loting tegelijk.</p>
+            <img class="tile-shot" src="../img/app/nl/draw.webp" alt="Loting in de bokaal ‘Onze restos’: de verborgen ramenzaak achter het station wordt gekozen." width="600" height="1299" loading="lazy">
+          </div>
+          <div class="tile reveal" style="--d:2">
+            <h3>Reacties</h3>
+            <p>Duim omhoog, duim omlaag en een reactie op elke link: je ziet meteen wat in de smaak valt.</p>
+            <img class="tile-shot" src="../img/app/nl/votes.webp" alt="De bokaal ‘Cadeau voor Sophie’: elk idee heeft zijn duimen en reacties." width="600" height="1299" loading="lazy">
+          </div>
+          <div class="tile reveal" style="--d:3">
+            <h3>‘Getest’</h3>
+            <p>Markeer de restaurants en recepten die je al probeerde, en filter wat je nog moet testen.</p>
+            <img class="tile-shot" src="../img/app/nl/tried.webp" alt="De bokaal ‘Onze restos’ gefilterd op ‘Niet getest’, de ramen gemarkeerd als ‘Getest’." width="600" height="1299" loading="lazy">
+          </div>
+        </div>
+        <ul class="extras reveal">
+          <li><b>Meldingen</b> Nieuwe links, reacties op de jouwe, een samenvatting 's avonds.</li>
+          <li><b>Zoeken</b> In één bokaal, of in allemaal tegelijk.</li>
+          <li><b>Donkere modus</b> Voor avonden in de zetel.</li>
+          <li><b>Overal</b> iPhone, iPad, Android, tablets en plooibare toestellen.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="world devices" id="appareils" aria-labelledby="devices-title">
+    <div class="wrap">
+      <div class="feature-head">
+        <h2 id="devices-title">Dezelfde bokaal op je telefoon, je tablet en je plooibare toestel.</h2>
+        <p>iPhone, iPad, Android-telefoons en -tablets, plooibare toestellen open of dicht, staand of liggend: de plank past zich aan het scherm aan.</p>
+      </div>
+      <div class="device-row">
+        <figure class="device device-tablet">
+          <div class="device-frame"><img src="../img/app/nl/device-ipad.webp" alt="Bocal op een tablet in liggende stand: twee planken met bokalen." width="1100" height="825" loading="lazy"></div>
+          <figcaption>Tablet, liggend</figcaption>
+        </figure>
+        <figure class="device device-fold">
+          <div class="device-frame"><img src="../img/app/nl/device-duo.webp" alt="Bocal op een opengeplooid toestel, in het decor Gedimd: zes bokalen op één plank." width="1100" height="774" loading="lazy"></div>
+          <figcaption>Plooibaar, open, decor Gedimd</figcaption>
+        </figure>
+        <figure class="device device-phone">
+          <div class="device-frame"><img src="../img/app/nl/theme-retro.webp" alt="Bocal op een telefoon, in het decor Retro." width="600" height="1299" loading="lazy"></div>
+          <figcaption>Telefoon, decor Retro</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="world plus" id="bocal-plus" aria-labelledby="plus-title">
+    <div class="wrap">
+      <div class="feature-head">
+        <h2 class="reveal" style="--d:1" id="plus-title">Gratis om te beginnen. Bocal+ voor altijd.</h2>
+        <p class="reveal" style="--d:2">Geen abonnement: je koopt Bocal+ één keer.</p>
+      </div>
+      <div class="themes-try">
+        <div class="tilt-scene">
+          <div class="tilt" data-tilt="-12,4">
+            <div class="phone phone-stack" id="theme-phone">
+              <div class="phone-screens">
+                <img class="is-on" data-theme="jungle" src="../img/app/nl/theme-jungle.webp" alt="Het startscherm van Bocal in het decor Jungle." width="600" height="1299" loading="lazy">
+                <img data-theme="retro" src="../img/app/nl/theme-retro.webp" alt="Het startscherm van Bocal in het decor Retro." width="600" height="1299" loading="lazy">
+                <img data-theme="tamise" src="../img/app/nl/theme-tamise.webp" alt="Het startscherm van Bocal in het decor Gedimd." width="600" height="1299" loading="lazy">
+                <img data-theme="industriel" src="../img/app/nl/theme-industriel.webp" alt="Het startscherm van Bocal in het decor Industrieel." width="600" height="1299" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="themes-text">
+          <h3>Probeer de decors van het startscherm</h3>
+          <p>Elk decor is geschilderd en beweegt: vlinders vliegen, de plaat draait, de neon zoemt.</p>
+          <div class="theme-pick" role="group" aria-label="Decor van het startscherm">
+            <button type="button" aria-pressed="true" data-theme-pick="jungle">Jungle</button>
+            <button type="button" aria-pressed="false" data-theme-pick="retro">Retro</button>
+            <button type="button" aria-pressed="false" data-theme-pick="tamise">Gedimd</button>
+            <button type="button" aria-pressed="false" data-theme-pick="industriel">Industrieel</button>
+          </div>
+          <p class="small-print">Ook Kerst, Geek gamer en het gratis Klassiek in licht hout.</p>
+        </div>
+      </div>
+      <div class="plans">
+        <div class="tile plan reveal" style="--d:1">
+          <h3>Gratis</h3>
+          <p class="price">€ 0</p>
+          <ul class="checks">
+            <li>10 bokalen, 5 mensen per bokaal</li>
+            <li>Delen, live, loting, reacties</li>
+            <li>End-to-end versleuteling</li>
+            <li>Kerstbokalen tot 50 mensen</li>
+          </ul>
+        </div>
+        <div class="tile plan plan-plus reveal" style="--d:2">
+          <p class="offer" data-offer hidden>Eindejaarsaanbod: <b>€ 1,99</b> in plaats van € 4,99, tot 31 december</p>
+          <h3 class="plus-title"><img src="../img/badges/plus.webp" alt="" width="40" height="40">Bocal+</h3>
+          <p class="price"><span data-price>€ 4,99</span> <small>één keer, voor altijd</small></p>
+          <ul class="checks">
+            <li>De geanimeerde decors van het startscherm: Retro, Jungle, Gedimd, Industrieel, Kerst…</li>
+            <li>20 bokalen, 15 mensen per bokaal</li>
+            <li>12 kleuren, emoji's en etiketten, eigen tags per bokaal</li>
+            <li>Prullenbak van 30 dagen en herinneringen op een link</li>
+            <li>Bokaal vergrendeld met gezicht, vingerafdruk of een code</li>
+          </ul>
+          <p class="plan-note"><img class="inline-badge" src="../img/badges/plus.webp" alt="" width="20" height="20">De gouden ‘+’ staat naast je voornaam, bij je links en reacties. In de bokalen die jij maakt, genieten je mensen ook van de kleuren, de tags en de 15 plaatsen. Decors ook per stuk, € 0,99 elk.</p>
+        </div>
+      </div>
+      <div class="support">
+        <div class="support-text">
+          <h3>Vul de bokaal</h3>
+          <p>Zin om Bocal te steunen? Een gift van € 1,99, € 4,99 of € 9,99 zet een badge naast je voornaam.</p>
+        </div>
+        <ul class="badge-row">
+          <li><img src="../img/badges/don-graine.webp" alt="" width="96" height="96"><span>Zaadje</span></li>
+          <li><img src="../img/badges/don-confiture.webp" alt="" width="96" height="96"><span>Jam</span></li>
+          <li><img src="../img/badges/don-lucioles.webp" alt="" width="96" height="96"><span>Vuurvliegjes</span></li>
+          <li><img src="../img/badges/don-miel.webp" alt="" width="96" height="96"><span>Trouwe honing</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="world referral" id="parrainage" aria-labelledby="referral-title">
+    <div class="wrap feature-grid">
+      <div class="feature-text">
+        <h2 class="reveal" style="--d:1" id="referral-title">Nodig je vrienden uit, je plank groeit.</h2>
+        <p class="reveal" style="--d:2">In de instellingen geeft ‘Vrienden uitnodigen’ je een code en een link. Elke vriend die actief wordt, levert je iets op.</p>
+        <p class="small-print reveal" style="--d:3">Een vriend is actief zodra hij een link toevoegde of een bokaal vervoegde, en de app op twee verschillende dagen opende.</p>
+      </div>
+      <ol class="ladder">
+        <li><img src="../img/badges/passeur-1.webp" alt="" width="96" height="96"><b>1 vriend</b><span>+1 bokaal op je plank (tot 20 extra) en de badge Doorgever</span></li>
+        <li><img src="../img/badges/passeur-3.webp" alt="" width="96" height="96"><b>3 vrienden</b><span>Een decor naar keuze en de badge Super doorgever</span></li>
+        <li><img class="thumb" src="../img/app/nl/theme-tamise.webp" alt="" width="600" height="1299" loading="lazy"><b>5 vrienden</b><span>Een tweede decor</span></li>
+        <li class="passeur"><img src="../img/badges/passeur-10.webp" alt="" width="96" height="96"><b>10 vrienden</b><span>De badge Gouden doorgever, naast je voornaam</span></li>
+      </ol>
+    </div>
   </section>
 
   <section class="privacy" id="vie-privee">
     <div class="wrap">
-      <p class="eyebrow reveal">Privacy</p>
-      <h2 class="reveal" style="--d:1">Geen account, geen reclame, <mark>geen trackers</mark>.</h2>
-      <p class="lead reveal" style="--d:2">Bocal bewaart je links, niets anders. Geen advertentieprofiel, geen e-mailadres om te geven, geen wachtwoord om te onthouden.</p>
+      <h2 class="reveal" style="--d:1">Je links gaan alleen je bokaal aan.</h2>
+      <p class="lead reveal" style="--d:2">Je kan je gegevens altijd exporteren of wissen, vanuit de instellingen.</p>
       <div class="promises">
         <div class="promise reveal" style="--d:1">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6"/><circle cx="17" cy="23" r="4"/><path d="M11 32c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5M27 21h9M27 27h6"/></svg>
-          <h3>Een voornaam volstaat</h3>
-          <p>Alleen een voornaam, zodat de anderen weten wie wat toevoegde. Geen e-mail, geen wachtwoord.</p>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="21" width="26" height="19" rx="5"/><path d="M17 21v-5a7 7 0 0 1 14 0v5M24 29v4"/></svg>
+          <h3>End-to-end versleuteld</h3>
+          <p>Links, titels, afbeeldingen en reacties zijn alleen leesbaar voor de leden van de bokaal. Wij kunnen ze niet lezen.</p>
         </div>
         <div class="promise reveal" style="--d:2">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M12.7 12.7l22.6 22.6"/></svg>
-          <h3>Geen reclame, geen cookies</h3>
-          <p>Geen meettools, geen trackers. Niet in de app, niet op deze site.</p>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="6"/><circle cx="17" cy="23" r="4"/><path d="M11 32c1.5-3 3.5-4.5 6-4.5s4.5 1.5 6 4.5M27 21h9M27 27h6"/></svg>
+          <h3>Een voornaam volstaat</h3>
+          <p>Je voornaam toont wie wat toevoegde. De app vraagt geen e-mail en geen wachtwoord.</p>
         </div>
         <div class="promise reveal" style="--d:3">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M12.7 12.7l22.6 22.6"/></svg>
+          <h3>Zonder reclame of trackers</h3>
+          <p>De app en deze site gebruiken geen meetinstrumenten.</p>
+        </div>
+        <div class="promise reveal" style="--d:4">
           <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><g class="stars"><circle cx="24" cy="11.5" r="1.8"/><circle cx="30.3" cy="13.2" r="1.8"/><circle cx="34.8" cy="17.7" r="1.8"/><circle cx="36.5" cy="24" r="1.8"/><circle cx="34.8" cy="30.3" r="1.8"/><circle cx="30.3" cy="34.8" r="1.8"/><circle cx="24" cy="36.5" r="1.8"/><circle cx="17.7" cy="34.8" r="1.8"/><circle cx="13.2" cy="30.3" r="1.8"/><circle cx="11.5" cy="24" r="1.8"/><circle cx="13.2" cy="17.7" r="1.8"/><circle cx="17.7" cy="13.2" r="1.8"/></g></svg>
           <h3>Je gegevens blijven in Europa</h3>
           <p>De bokalen en links worden gehost in de Europese Unie. Niets wordt doorverkocht.</p>
         </div>
-        <div class="promise reveal" style="--d:4">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28M19 14v-4h10v4M14 14l2 24h16l2-24M21 20v12M27 20v12"/></svg>
-          <h3>Alles wissen, met één tik</h3>
-          <p>‘Mijn gegevens verwijderen’ wist je voornaam en je plaats in je bokalen, vanuit de instellingen van de app.</p>
-        </div>
+        
       </div>
       <p class="privacy-more reveal"><a href="privacy.html">Lees het privacybeleid</a></p>
     </div>
@@ -311,21 +530,28 @@
   <section class="world faq" id="faq">
     <div class="wrap faq-grid">
       <div>
-        <p class="eyebrow reveal">Vragen</p>
-        <h2 class="reveal" style="--d:1">Alles wat je je <mark>afvraagt</mark>.</h2>
+        <h2 class="reveal" style="--d:1">Veelgestelde vragen over Bocal</h2>
       </div>
       <div class="faq-list">
         <details class="reveal">
           <summary>Is het gratis?</summary>
-          <p>Ja. Bocal is gratis en zonder reclame.</p>
+          <p>Ja, zonder reclame: 10 bokalen, 5 mensen per bokaal, alle deelfuncties. Bocal+ is een eenmalige aankoop (geen abonnement) voor meer bokalen, meer plaatsen en de decors.</p>
         </details>
         <details class="reveal">
           <summary>Moet ik een account maken?</summary>
-          <p>Nee. Een voornaam volstaat: geen e-mail, geen wachtwoord.</p>
+          <p>Nee, een voornaam volstaat.</p>
         </details>
         <details class="reveal">
           <summary>Moeten mijn vrienden de app hebben?</summary>
           <p>Ja, om de bokaal te zien en er links aan toe te voegen. Stuur hun de uitnodigingslink: die brengt hen meteen in de bokaal.</p>
+        </details>
+        <details class="reveal">
+          <summary>Hoe werkt de kerstbokaal?</summary>
+          <p>Vink in ‘Nieuwe bokaal’ ‘Kerstlijstje’ aan. Iedereen voegt zijn wensen toe, de anderen tikken op ‘Ik reserveer’. Wie een wens deed, ziet nooit of hij gereserveerd is. Open tot 31 januari, alleen-lezen in februari.</p>
+        </details>
+        <details class="reveal">
+          <summary>Zijn mijn links privé?</summary>
+          <p>Ja. Ze zijn end-to-end versleuteld: alleen de leden van de bokaal kunnen ze lezen.</p>
         </details>
         <details class="reveal">
           <summary>Welke links kan ik bewaren?</summary>
@@ -336,8 +562,8 @@
           <p>Nee. Op Android met hetzelfde Google-account (je back-up hersteld), of op iPhone met dezelfde Apple-account (iCloud-sleutelhanger aan), vindt Bocal je vanzelf terug. Maak anders vooraf je herstelcode (in de instellingen) en tik op ‘Ik heb een herstelcode’ op de nieuwe telefoon: je krijgt je account en al je bokalen terug.</p>
         </details>
         <details class="reveal">
-          <summary>En op iPhone?</summary>
-          <p>Ja: de iPhone-app staat in de <a href="https://apps.apple.com/app/id6829795671">App Store</a>. Met je herstelcode stap je over van Android naar iPhone zonder iets te verliezen.</p>
+          <summary>En op iPhone, iPad of een plooibaar toestel?</summary>
+          <p>Ja: de app staat in de <a href="https://apps.apple.com/app/id6829795671">App Store</a> (iPhone en iPad) en op <a href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">Google Play</a> (telefoons, tablets en plooibare toestellen). Met je herstelcode stap je over van Android naar iPhone zonder iets te verliezen.</p>
         </details>
       </div>
     </div>
@@ -349,14 +575,18 @@
         <div class="cta-jars"></div>
         <div class="cta-plank"></div>
       </div>
-      <h2 class="reveal">Je eerste bokaal <mark>wacht op je</mark>.</h2>
-      <p class="lead reveal" style="--d:1">Installeer Bocal, maak je eerste bokaal en nodig de mensen uit met wie je de meeste links uitwisselt.</p>
-      <div class="actions reveal" style="--d:2">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
+      <h2 class="reveal">Maak de bokaal van je bende.</h2>
+      <p class="lead reveal" style="--d:1">Installeer de app, maak een bokaal en stuur de uitnodigingslink naar wie je de meeste links stuurt.</p>
+      <div class="actions reveal" style="--d:2" data-stores>
+        <a class="btn" data-store="android" href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
           <span>Download op Google Play</span>
         </a>
-        <a class="btn btn-ghost" href="https://apps.apple.com/app/id6829795671">Download in de App Store</a>
+        <a class="btn btn-ghost" data-store="ios" href="https://apps.apple.com/app/id6829795671">Download in de App Store</a>
+      </div>
+      <div class="qr-hint qr-hint-light">
+        <img src="../img/badges/qr-nl.png" alt="QR-code naar bocal-app.be" width="96" height="96">
+        <p>Op een computer? Scan deze code met je telefoon om Bocal te installeren.</p>
       </div>
       <p class="cta-note reveal" style="--d:3">Al uitgenodigd? Open de link die je kreeg: die brengt je meteen in de bokaal.</p>
     </div>

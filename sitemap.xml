@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://bocal-app.be/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://bocal-app.be/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bocal-app.be/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://bocal-app.be/nl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bocal-app.be/en/"/>
+  </url>
+  <url><loc>https://bocal-app.be/en/</loc></url>
+  <url><loc>https://bocal-app.be/nl/</loc></url>
+  <url><loc>https://bocal-app.be/privacy.html</loc></url>
+  <url><loc>https://bocal-app.be/terms.html</loc></url>
+  <url><loc>https://bocal-app.be/en/privacy.html</loc></url>
+  <url><loc>https://bocal-app.be/en/terms.html</loc></url>
+  <url><loc>https://bocal-app.be/nl/privacy.html</loc></url>
+  <url><loc>https://bocal-app.be/nl/terms.html</loc></url>
+</urlset>

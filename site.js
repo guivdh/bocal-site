@@ -527,4 +527,183 @@
   }
   renderAllJars();
   document.fonts.ready.then(renderAllJars);
+
+  // Démo du partage : la page de recette, la feuille de partage du téléphone, Bocal qui s'ouvre
+  // par-dessus, le bocal choisi. Les sons sont ceux du site (coupés avec le bouton « Son »).
+  const demo = $('#demo');
+  if (demo) {
+    const coach = $('.dm-coach', demo);
+    const fly = $('.dm-fly', demo);
+    const doneTitle = $('.dm-done-title', demo);
+    const demoSteps = $$('#demo-steps li');
+    const jarButtons = $$('.dm-jar', demo);
+    const names = demo.dataset.jarNames.split('|');
+    const counts = $$('.dm-counts small', demo);
+    const JARS = [
+      { lid: '#E0533D', tokens: ['pizza', 'sushi', 'burger', 'p1'] },
+      { lid: '#F2C14E', tokens: ['pancakes', 'p2', 'yt'] },
+      { lid: '#4D96D9', tokens: ['ig', 'p3'] },
+    ];
+    let filled = [];
+    let target = null;
+    let busy = false;
+
+    const drawJars = (which = -1) => jarButtons.forEach((b, i) => {
+      const tokens = filled[i];
+      const fresh = i === which ? Math.min(tokens.length, 9) - 1 : -1;
+      $('.dm-jar-svg', b).innerHTML = jarSVG({ lid: JARS[i].lid, label: names[i], tokens, fresh });
+      counts[i].textContent = counts[i].textContent.replace(/\d+/, tokens.length);
+    });
+
+    const box = (el) => {
+      const d = demo.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      return { x: r.left - d.left, y: r.top - d.top, w: r.width, h: r.height, W: d.width };
+    };
+
+    const point = (el, text) => {
+      if (target) target.classList.remove('dm-target');
+      target = el;
+      if (!el) { coach.classList.remove('is-on'); return; }
+      el.classList.add('dm-target');
+      coach.textContent = text;
+      const b = box(el);
+      const cw = coach.offsetWidth, ch = coach.offsetHeight;
+      const left = Math.max(6, Math.min(b.W - cw - 6, b.x + b.w / 2 - cw / 2));
+      coach.style.left = `${left}px`;
+      coach.style.top = `${b.y - ch - b.W * 0.035}px`;
+      coach.classList.add('is-on');
+    };
+
+    const setState = (name) => {
+      demo.dataset.state = name;
+      let past = true;
+      for (const li of demoSteps) {
+        const here = li.dataset.for.split(' ').includes(name);
+        if (here) past = false;
+        li.classList.toggle('is-on', here);
+        li.classList.toggle('is-done', past && !here);
+      }
+    };
+
+    const coachFor = {
+      site: () => point($('[data-act="share"]', demo), demo.dataset.coachSite),
+      share: () => point($('[data-act="bocal"]', demo), demo.dataset.coachShare),
+      pick: () => point(jarButtons[1], demo.dataset.coachPick),
+      done: () => point(null),
+    };
+
+    const reset = () => {
+      filled = JARS.map((j) => j.tokens.slice());
+      jarButtons.forEach((b) => b.classList.remove('is-picked'));
+      drawJars();
+      setState('site');
+      setTimeout(coachFor.site, 60);
+    };
+
+    const pickJar = async (i) => {
+      busy = true;
+      point(null);
+      jarButtons[i].classList.add('is-picked');
+      Sound.play('tick');
+      if (!reduceMotion) {
+        const from = box($('.dm-pick-link img', demo));
+        const to = box($('.dm-jar-svg', jarButtons[i]));
+        const size = fly.offsetWidth;
+        fly.style.transition = 'none';
+        fly.style.transform = `translate(${from.x}px, ${from.y}px) scale(.8)`;
+        fly.style.opacity = '1';
+        void fly.offsetWidth;
+        fly.style.transition = 'transform .7s cubic-bezier(.45, 0, .25, 1), opacity .25s .55s';
+        fly.style.transform = `translate(${to.x + to.w / 2 - size / 2}px, ${to.y + to.h * 0.45 - size / 2}px) scale(.35)`;
+        fly.style.opacity = '0';
+        await wait(720);
+      }
+      filled[i].push('ramen');
+      drawJars(i);
+      Sound.play('poc');
+      await wait(380);
+      Sound.play('pop', 1.25);
+      doneTitle.textContent = demo.dataset.done.replace('{jar}', names[i]);
+      setState('done');
+      busy = false;
+    };
+
+    demo.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-act], .dm-app');
+      if (!el || busy) return;
+      const act = el.dataset.act;
+      const state = demo.dataset.state;
+      if (act === 'share' && state === 'site') {
+        Sound.play('tick');
+        setState('share');
+        point(null);
+        setTimeout(coachFor.share, 480);
+      } else if (act === 'bocal' && state === 'share') {
+        Sound.play('pop');
+        setState('pick');
+        point(null);
+        setTimeout(coachFor.pick, 520);
+      } else if (act === 'jar' && state === 'pick') {
+        pickJar(+el.dataset.i);
+      } else if (!act && state === 'share') {
+        coach.classList.remove('dm-nudge');
+        void coach.offsetWidth;
+        coach.classList.add('dm-nudge');
+      }
+    });
+    $('[data-again]')?.addEventListener('click', () => { Sound.play('tick'); reset(); });
+    addEventListener('resize', () => coachFor[demo.dataset.state]());
+    document.fonts?.ready.then(() => coachFor[demo.dataset.state]());
+    reset();
+  }
+})();
+
+// Contenu de décembre 2026 : le store du visiteur en premier, et les blocs saisonniers à leurs dates
+// (mêmes dates que la table `seasons` de l'app).
+(() => {
+  'use strict';
+  const ua = navigator.userAgent || '';
+  const android = /Android/.test(ua);
+  const ios = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  const mine = ios ? 'ios' : android ? 'android' : null;
+  if (mine) {
+    // Sur iPhone, le bouton plein passe à l'App Store, en premier ; Google Play reste visible, en fantôme.
+    if (mine === 'ios') {
+      for (const group of document.querySelectorAll('[data-stores]')) {
+        const apple = group.querySelector('[data-store="ios"]');
+        const play = group.querySelector('[data-store="android"]');
+        if (!apple || !play) continue;
+        [apple.className, play.className] = [play.className, apple.className];
+        group.prepend(apple);
+      }
+    }
+    const url = document.querySelector(`[data-store="${mine}"]`)?.href;
+    if (url) for (const a of document.querySelectorAll('[data-store-auto]')) a.href = url;
+  }
+  // Les décors de l'accueil : le téléphone montre celui qu'on choisit.
+  const themePhone = document.getElementById('theme-phone');
+  for (const b of document.querySelectorAll('[data-theme-pick]')) {
+    b.addEventListener('click', () => {
+      for (const o of document.querySelectorAll('[data-theme-pick]')) o.setAttribute('aria-pressed', String(o === b));
+      for (const img of themePhone.querySelectorAll('[data-theme]')) img.classList.toggle('is-on', img.dataset.theme === b.dataset.themePick);
+    });
+  }
+
+  const now = new Date();
+  // Bocal de Noël : création jusqu'au 31 janvier 2027, ensuite la section disparaît.
+  if (now >= new Date('2027-02-01T00:00:00+01:00')) {
+    for (const el of document.querySelectorAll('[data-season="noel"]')) el.remove();
+  }
+  // Offre Bocal+ de fin d'année (ligne `offre_plus`) : du 11 au 31 décembre 2026, seulement une fois
+  // `bocal_plus_promo` en vente sur les deux stores (passer OFFER_LIVE à true à ce moment-là).
+  const OFFER_LIVE = false;
+  if (OFFER_LIVE && now >= new Date('2026-12-11T00:00:00+01:00') && now < new Date('2027-01-01T00:00:00+01:00')) {
+    const offer = document.querySelector('[data-offer]');
+    const price = document.querySelector('[data-price]');
+    if (offer && price) {
+      offer.hidden = false;
+      price.innerHTML = `${offer.querySelector('b').textContent} <s>${price.textContent}</s>`;
+    }
+  }
 })();
