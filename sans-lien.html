@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Un élément sans lien · Bocal</title>
+<!--
+  Adresse réservée des éléments sans lien d'un bocal (« juste un nom ») :
+  https://bocal-app.be/sans-lien?id=<identifiant au hasard>. L'app ne l'ouvre
+  jamais ; une version plus ancienne de Bocal peut y mener. La page ne lit pas
+  l'identifiant. Trois langues, choisies selon le navigateur.
+-->
+<style>
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url("fonts/DMSans-Regular.woff") format("woff"); font-display: swap; }
+  @font-face { font-family: "DM Sans"; font-weight: 800; src: url("fonts/DMSans-ExtraBold.woff") format("woff"); font-display: swap; }
+  :root { --paper: #FBF3E4; --ink: #2B1D12; --muted: #7A6450; --link: #9C3A22; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif;
+         padding: 28px 16px 60px; line-height: 1.5; font-size: 17px; }
+  main { max-width: 560px; margin: 0 auto; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -1px; text-decoration: none; color: var(--ink); }
+  .lock { font-size: 48px; margin: 32px 0 8px; }
+  h1 { font-size: 30px; line-height: 1.1; letter-spacing: -1px; margin: 0 0 12px; }
+  .stores { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+  .stores a { display: inline-block; padding: 12px 18px; border: 2px solid var(--ink); border-radius: 14px;
+              color: var(--ink); font-weight: 800; text-decoration: none; background: #fff; }
+  .langs { margin-top: 40px; font-size: 15px; color: var(--muted); }
+  .langs a { color: var(--link); margin-right: 12px; }
+  [data-lang] { display: none; }
+  [data-lang].on { display: block; }
+</style>
+</head>
+<body>
+<main>
+<a class="logo" href="./">bocal</a>
+<div class="lock">📝</div>
+
+<section data-lang="fr" class="on">
+  <h1>Juste un nom, sans lien</h1>
+  <p>Cet élément du bocal n'a pas de lien : c'est un film, un plat ou une idée notée par son nom.</p>
+  <p>Il n'y a donc rien à ouvrir. Mets Bocal à jour pour voir ces éléments comme il faut.</p>
+</section>
+<section data-lang="en">
+  <h1>Just a name, no link</h1>
+  <p>This item has no link: it is a film, a dish or an idea, saved by its name.</p>
+  <p>So there is nothing to open. Update Bocal to see these items properly.</p>
+</section>
+<section data-lang="nl">
+  <h1>Alleen een naam, zonder link</h1>
+  <p>Dit item heeft geen link: het is een film, een gerecht of een idee, bewaard met zijn naam.</p>
+  <p>Er valt dus niets te openen. Werk Bocal bij om deze items goed te zien.</p>
+</section>
+
+<div class="stores">
+  <a href="https://play.google.com/store/apps/details?id=be.gvdh.bocal">Google Play</a>
+  <a href="https://apps.apple.com/app/id6829795671">App Store</a>
+</div>
+
+<p class="langs"><a href="#" data-pick="fr">Français</a><a href="#" data-pick="en">English</a><a href="#" data-pick="nl">Nederlands</a></p>
+</main>
+<script>
+  function show(l) {
+    document.querySelectorAll('[data-lang]').forEach(function (s) { s.classList.toggle('on', s.dataset.lang === l); });
+    document.documentElement.lang = l;
+  }
+  var nav = (navigator.language || 'fr').slice(0, 2);
+  show(['fr', 'en', 'nl'].indexOf(nav) >= 0 ? nav : 'en');
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.pick); });
+  });
+</script>
+</body>
+</html>
